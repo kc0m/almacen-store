@@ -1,5 +1,6 @@
 // Padrino Store — Settings screen: full-width rail (categories) + detail pane.
 // Replaces the old SideSheet overlay with a console-native layout.
+// MODIFIED: Type from phone category.
 
 import '../assets/Inter-Regular.ttf';
 import { jsx, jsxs } from 'react/jsx-runtime';
@@ -8,12 +9,14 @@ import { chooseLanguage, languageChoice, systemLocale, useT } from '../i18n/inde
 import { formatPercent2 } from '../i18n/core.js';
 import { LOCALES } from '../i18n/locales.js';
 import { exportBackup } from '../state/backup.js';
+import { setQrRelay, useQrRelay } from '../state/qr-relay.js';
 import { setDownloadRoot, useDownloadRoot } from '../state/download-root.js';
 import { driveShortName, storageRoots } from '../state/downloads.js';
 import { replaceRecent, useRecent } from '../state/recent.js';
 import { replaceSearches, useSearchHistory } from '../search/history.js';
 import { useStoreActions, useWishlist } from '../state/store.jsx';
 import { BackupList } from './BackupSheet.jsx';
+import { URLDialog } from '../downloads/URLDialog.jsx';
 import { setBgm, useBgm } from './Bgm.jsx';
 import { FocusRing } from './FocusRing.jsx';
 import { Icon } from './Icon.jsx';
@@ -317,6 +320,8 @@ import { FileSystem, FocusScope, Linking, ScrollView, Text, View, motion, transi
     const [category, setCategory] = (0, useState)("general");
     const [status, setStatus] = (0, useState)(null);
     const [view, setView] = (0, useState)("settings");
+    const qrAddress = useQrRelay();
+    const [qrOpen, setQrOpen] = (0, useState)(false);
     const wishlist = useWishlist();
     const recent = useRecent();
     const searches = useSearchHistory();
@@ -364,7 +369,8 @@ import { FileSystem, FocusScope, Linking, ScrollView, Text, View, motion, transi
     const CATEGORIES = [
       { key: "general", icon: "download", label: t2("settings.downloads") },
       { key: "language", icon: "languages", label: t2("language.title") },
-      { key: "data", icon: "hardDrive", label: t2("settings.data") }
+      { key: "data", icon: "hardDrive", label: t2("settings.data") },
+      { key: "qr", icon: "globe", label: t2("settings.qr") }
     ];
     const general = /* @__PURE__ */ (0, jsxs)(motion.View, { variants: listAnim, initial: "hidden", animate: "shown", style: { gap: 4 }, children: [
       /* @__PURE__ */ (0, jsx)(motion.View, { variants: itemAnim, children: /* @__PURE__ */ (0, jsx)(SpeedLimit, {}) }),
@@ -395,7 +401,11 @@ import { FileSystem, FocusScope, Linking, ScrollView, Text, View, motion, transi
       }, children: /* @__PURE__ */ (0, jsx)(LanguageFace, { name: t2("backup.import"), detail: t2("backup.importDetail"), checked: false }) }) }),
       /* @__PURE__ */ (0, jsx)(motion.View, { variants: itemAnim, children: /* @__PURE__ */ (0, jsx)(FlatRow, { focusKey: "settings:report", onPress: openReport, children: /* @__PURE__ */ (0, jsx)(LanguageFace, { name: t2("settings.reportBrokenLink"), detail: t2("settings.reportBrokenLinkDetail"), checked: false }) }) })
     ] });
-    const detail2 = view === "backup" ? /* @__PURE__ */ (0, jsx)(BackupList, { onImport: applyImport, onBack: () => setView("settings") }) : category === "general" ? general : category === "language" ? language : data;
+    const qr = /* @__PURE__ */ (0, jsxs)(motion.View, { variants: listAnim, initial: "hidden", animate: "shown", style: { gap: 4 }, children: [
+      /* @__PURE__ */ (0, jsx)(motion.View, { variants: itemAnim, children: /* @__PURE__ */ (0, jsx)(SectionLabel, { icon: "globe", title: t2("settings.qr"), detail: t2("settings.qrDetail") }) }),
+      /* @__PURE__ */ (0, jsx)(motion.View, { variants: itemAnim, children: /* @__PURE__ */ (0, jsx)(FlatRow, { focusKey: "settings:qr", onPress: () => setQrOpen(true), children: /* @__PURE__ */ (0, jsx)(LanguageFace, { name: t2(qrAddress ? "settings.qrChange" : "settings.qrSet"), detail: qrAddress || t2("settings.qrNone"), checked: false }) }) })
+    ] });
+    const detail2 = view === "backup" ? /* @__PURE__ */ (0, jsx)(BackupList, { onImport: applyImport, onBack: () => setView("settings") }) : category === "general" ? general : category === "language" ? language : category === "qr" ? qr : data;
     return /* @__PURE__ */ (0, jsx)(FocusScope, { autoFocus: true, onBack: back2, onAction: () => true, children: /* @__PURE__ */ (0, jsxs)(View, { style: { flex: 1 }, children: [
       /* @__PURE__ */ (0, jsxs)(View, { style: { flexDirection: "row", alignItems: "flex-end", paddingHorizontal: GUTTER, paddingTop: 40, paddingBottom: 20 }, children: [
         /* @__PURE__ */ (0, jsxs)(View, { style: { flex: 1, gap: 4 }, children: [
@@ -428,8 +438,9 @@ import { FileSystem, FocusScope, Linking, ScrollView, Text, View, motion, transi
         /* @__PURE__ */ (0, jsx)(View, { style: { width: 1, backgroundColor: HAIRLINE, marginRight: 36 } }),
         /* @__PURE__ */ (0, jsx)(ScrollView, { style: { flex: 1 }, children: detail2 })
       ] }),
-      /* @__PURE__ */ (0, jsx)(ButtonHints, { hints: SETTINGS_HINTS })
-    ] }) });
+       /* @__PURE__ */ (0, jsx)(ButtonHints, { hints: SETTINGS_HINTS }),
+       qrOpen ? /* @__PURE__ */ (0, jsx)(URLDialog, { title: t2("settings.qrAddress"), detail: t2("settings.qrAddressDetail"), initial: qrAddress || "https://", submit: (value) => setQrRelay(value), onClose: () => setQrOpen(false) }) : null
+     ] }) });
   }
 
 export { SettingsScreen };

@@ -11,6 +11,7 @@ El diálogo de actualización en la app lo parsea y muestra como lista.
 ## Próxima release
 
 - FIXED LINKS AND OTHER PROBLEMS
+- ESCRIBIR DESDE EL MÓVIL: tecla QR en el teclado — escanea, escribe en el teléfono y el texto llega al campo; relay autohospedable en relay/
 
 ## Archivo
 

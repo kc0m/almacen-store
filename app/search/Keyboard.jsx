@@ -1,5 +1,6 @@
 // ../pub-game-store/native/search/Keyboard.jsx
 // reconstructed from the esbuild bundle in eboot.bin
+// MODIFIED: QR key — type on the phone.
 
 import '../assets/Inter-Regular.ttf';
 import { Fragment, jsx, jsxs } from 'react/jsx-runtime';
@@ -9,6 +10,7 @@ import { edit } from './edit.js';
 import { ButtonGlyph } from '../ui/ButtonHints.jsx';
 import { Icon } from '../ui/Icon.jsx';
 import { HINT, useHints } from '../ui/Legend.jsx';
+import { QRSheet } from '../qr/QRSheet.jsx';
 import { colors } from '../ui/colors.js';
 import { FocusScope, Text, View, motion, useIsFocused } from '@ps5-react/core';
 
@@ -23,14 +25,16 @@ import { FocusScope, Text, View, motion, useIsFocused } from '@ps5-react/core';
   var TO_RESULTS = "search-results";
   var TYPE2 = { button: "cross", label: "hints.type" };
   var DELETE = { button: "square", label: "hints.delete" };
-  var URL_HINTS = [TYPE2, DELETE, { button: "r2", label: "hints.confirm" }, HINT.back];
+  var QR_HINT = { button: "options", label: "hints.qr" };
+  var URL_HINTS = [TYPE2, DELETE, { button: "r2", label: "hints.confirm" }, HINT.back, QR_HINT];
   var HINTS4 = [
     TYPE2,
     DELETE,
     { button: "triangle", label: "hints.space" },
     { button: "r2", label: "hints.search" },
     HINT.clear,
-    HINT.back
+    HINT.back,
+    QR_HINT
   ];
   function KeyFace({ label, icon, button, url }) {
     const focused = useIsFocused();
@@ -56,21 +60,23 @@ import { FocusScope, Text, View, motion, useIsFocused } from '@ps5-react/core';
     const edge = rtl ? 0 : COLUMNS2 - 1;
     const [upper, setUpper] = (0, useState)(false);
     const [symbols, setSymbols] = (0, useState)(false);
+    const [qrOpen, setQrOpen] = (0, useState)(false);
     const characters = symbols ? SYMBOLS : url ? [...CHARACTERS, ...":/._-?=&%+#@~".split("")] : CHARACTERS;
     const onKey = (0, useCallback)(
-      (value) => value === "case" ? setUpper((value2) => !value2) : value === "page" ? setSymbols((shown) => !shown) : value === "done" ? onSubmit() : onChange((query) => edit(query, value, url ? 8192 : MAX_QUERY)),
-      [onChange, onSubmit, url]
+      (value) => value === "case" ? setUpper((value2) => !value2) : value === "page" ? setSymbols((shown) => !shown) : value === "done" ? onSubmit() : value === "qr" ? setQrOpen(true) : onChange((query) => edit(query, value, url ? 8192 : MAX_QUERY)),
+      [onChange, onSubmit, url, setQrOpen]
     );
     const onAction = (action) => {
       if (action === "square") onKey("delete");
       else if (action === "triangle" && (!url || symbols)) onKey(" ");
+      else if (action === "options") { setQrOpen(true); return true; }
       else
         return false;
       return true;
     };
     // The URL dialog's own Confirm and Cancel sit to the right of the keys: wrapping at the last
     // column would keep focus here, so that dialog's keyboard lets the move leave.
-    return /* @__PURE__ */ (0, jsx)(FocusScope, { wrap: !url, focusKey, onAction, children: /* @__PURE__ */ (0, jsxs)(View, { style: [{ width: 564, flexDirection: "row", flexWrap: "wrap", gap: 12 }, LTR2], children: [
+    return /* @__PURE__ */ (0, jsx)(FocusScope, { wrap: !url, focusKey, onAction, children: /* @__PURE__ */ [(0, jsxs)(View, { style: [{ width: 564, flexDirection: "row", flexWrap: "wrap", gap: 12 }, LTR2], children: [
       characters.map(
         (character, i) => /* @__PURE__ */ (0, jsx)(
           Key,
@@ -101,15 +107,15 @@ import { FocusScope, Text, View, motion, useIsFocused } from '@ps5-react/core';
       ) : null,
       /* @__PURE__ */ (0, jsx)(
         Key,
-        {
-          wide: true,
+       {
+         wide: true,
           compact: url,
           // On the symbols page the wide key is the space, which a URL keyboard otherwise has nowhere.
           label: !url || symbols ? t2("keyboard.space") : upper ? t2("keyboard.lowercase") : t2("keyboard.uppercase"),
           value: !url || symbols ? " " : "case",
           button: !url || symbols ? "triangle" : void 0,
           onKey,
-          toResults: url || !rtl ? void 0 : TO_RESULTS
+         toResults: url || !rtl ? void 0 : TO_RESULTS
         }
       ),
       /* @__PURE__ */ (0, jsx)(
@@ -135,9 +141,10 @@ import { FocusScope, Text, View, motion, useIsFocused } from '@ps5-react/core';
           button: url ? void 0 : "l2",
           value: "clear",
           onKey,
-          toResults: url || !rtl ? void 0 : TO_RESULTS
+         toResults: url || !rtl ? void 0 : TO_RESULTS
         }
       ),
+      /* @__PURE__ */ (0, jsx)(Key, { wide: true, compact: url, label: "QR", button: "options", value: "qr", onKey, toResults: url || rtl ? void 0 : TO_RESULTS }),
       /* @__PURE__ */ (0, jsx)(
         Key,
         {
@@ -150,7 +157,7 @@ import { FocusScope, Text, View, motion, useIsFocused } from '@ps5-react/core';
           toResults: url || rtl ? void 0 : TO_RESULTS
         }
       )
-    ] }) });
+     ] }), qrOpen ? /* @__PURE__ */ (0, jsx)(QRSheet, { maxLength: url ? 8192 : MAX_QUERY, onText: (text) => onChange(() => text), onClose: () => setQrOpen(false) }) : null] });
   });
 
 export { Keyboard };

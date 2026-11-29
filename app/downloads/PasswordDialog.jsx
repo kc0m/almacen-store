@@ -3,12 +3,14 @@
 // do not open.
 //   Cross types, Square deletes, Triangle shifts, L2 swaps letters and symbols, L1/R1 move the cursor,
 //   Options or R2 applies, Circle goes back.
+// MODIFIED: QR key on the bottom row.
 
 import '../assets/Inter-Regular.ttf';
 import { jsx, jsxs } from 'react/jsx-runtime';
 import { useState } from 'react';
 import { useT } from '../i18n/index.js';
 import { useNavActions } from '../state/nav.jsx';
+import { QRSheet } from '../qr/QRSheet.jsx';
 import { EASE_OUT } from '../ui/ease.js';
 import { FocusScope, Text, View, motion, useIsFocused } from '@ps5-react/core';
 
@@ -50,6 +52,7 @@ import { FocusScope, Text, View, motion, useIsFocused } from '@ps5-react/core';
     const [shift, setShift] = (0, useState)(false);
     const [symbols, setSymbols] = (0, useState)(false);
     const [error2, setError] = (0, useState)("");
+    const [qrOpen, setQrOpen] = (0, useState)(false);
     const rows = symbols ? SYMBOLS : LETTERS;
     const charAt = (row, col) => {
       const c = rows[row][col];
@@ -87,7 +90,7 @@ import { FocusScope, Text, View, motion, useIsFocused } from '@ps5-react/core';
     return jsx(FocusScope, { trap: true, autoFocus: true, onBack: () => {
       onClose();
       return true;
-    }, onAction, children: jsx(View, { style: { position: "absolute", top: 0, right: 0, bottom: 0, left: 0, zIndex: 50, alignItems: "center", justifyContent: "center", backgroundColor: "#0a0a0af2" }, children: jsxs(motion.View, { initial: { opacity: 0, y: 28 }, animate: { opacity: 1, y: 0 }, transition: dialogEnter, style: { alignItems: "center", gap: 18 }, children: [
+    }, onAction, children: [jsx(View, { style: { position: "absolute", top: 0, right: 0, bottom: 0, left: 0, zIndex: 50, alignItems: "center", justifyContent: "center", backgroundColor: "#0a0a0af2" }, children: jsxs(motion.View, { initial: { opacity: 0, y: 28 }, animate: { opacity: 1, y: 0 }, transition: dialogEnter, style: { alignItems: "center", gap: 18 }, children: [
       jsx(Text, { style: { width: ROW_W, textAlign: "center", fontFamily: "Inter-Regular", fontSize: 36, lineHeight: 48, color: "#eeeeee", numberOfLines: 1, ellipsizeMode: "tail" }, children: title }),
       jsx(Text, { style: { width: ROW_W, textAlign: "center", fontFamily: "Inter-Regular", fontSize: 22, lineHeight: 30, color: "#808080", numberOfLines: 2, ellipsizeMode: "tail" }, children: error2 || detail }),
       jsxs(View, { style: { width: 760, height: 84, flexDirection: "row", alignItems: "center", paddingHorizontal: 24, borderRadius: 9, borderWidth: 3, borderColor: "#fab283", backgroundColor: "#1e1e1e" }, children: [
@@ -98,14 +101,16 @@ import { FocusScope, Text, View, motion, useIsFocused } from '@ps5-react/core';
       jsxs(View, { style: { gap: GAP }, children: [
         rows.map((row, r) => jsx(View, { style: { flexDirection: "row", gap: GAP, justifyContent: "center" }, children: row.split("").map((_, c) => jsx(Key, { label: charAt(r, c), focusKey: keyKey(r, c), autoFocus: r === 1 && c === 0, onPress: () => type(charAt(r, c)) }, c)) }, r)),
         jsxs(View, { style: { flexDirection: "row", gap: GAP, justifyContent: "center" }, children: [
-          jsx(Key, { label: shift ? "ABC" : "abc", width: 160, size: 28, accent: shift, focusKey: keyKey(4, 0), onPress: () => setShift(!shift) }),
-          jsx(Key, { label: symbols ? "123 abc" : "!@#()", width: 160, size: 28, accent: symbols, focusKey: keyKey(4, 1), onPress: () => toggleSymbols(false) }),
-          jsx(Key, { label: t2("keyboard.space"), width: 440, size: 28, focusKey: keyKey(4, 2), onPress: () => type(" ") }),
-          jsx(Key, { label: t2("passwordDialog.apply"), width: 300, size: 28, accent: true, focusKey: keyKey(4, 3), onPress: apply })
+           jsx(Key, { label: shift ? "ABC" : "abc", width: 140, size: 28, accent: shift, focusKey: keyKey(4, 0), onPress: () => setShift(!shift) }),
+           jsx(Key, { label: symbols ? "123 abc" : "!@#()", width: 140, size: 28, accent: symbols, focusKey: keyKey(4, 1), onPress: () => toggleSymbols(false) }),
+           jsx(Key, { label: t2("keyboard.space"), width: 330, size: 28, focusKey: keyKey(4, 2), onPress: () => type(" ") }),
+           // This tile has no face-button action; Options and R2 remain Apply for this keyboard.
+           jsx(Key, { label: "QR", width: 130, size: 24, focusKey: keyKey(4, 3), onPress: () => setQrOpen(true) }),
+           jsx(Key, { label: t2("passwordDialog.apply"), width: 310, size: 28, accent: true, focusKey: keyKey(4, 4), onPress: apply })
         ] })
       ] }),
       jsx(Text, { style: { width: ROW_W, textAlign: "center", fontFamily: "Inter-Regular", fontSize: 21, lineHeight: 30, color: "#808080" }, children: t2("passwordDialog.controls") })
-    ] }) }) });
+     ] }) }), qrOpen ? /* @__PURE__ */ (0, jsx)(QRSheet, { maxLength: TEXT_MAX, onText: (text) => { setField({ text: text.slice(0, TEXT_MAX), cur: Math.min(text.length, TEXT_MAX) }); setQrOpen(false); }, onClose: () => setQrOpen(false) }) : null] });
   }
 
 export { PasswordDialog };

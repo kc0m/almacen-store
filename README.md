@@ -63,6 +63,14 @@ Padrino Store es una aplicación homebrew para PS5 que funciona como tienda de j
 
 ---
 
+## Escribir desde el móvil
+
+La tecla QR del teclado de búsqueda, URL y contraseña abre un código para escanear con el móvil y escribir desde su navegador.
+
+El relay se autohospeda en tres comandos desde [relay/README.md](relay/README.md); su dirección se configura una sola vez en Ajustes → Escribir desde el móvil.
+
+---
+
 ## Requisitos
 
 - **PS5 con jailbreak** corriendo
