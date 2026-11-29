@@ -120,8 +120,8 @@ import { formatBytes } from '../state/size.js';
     if (isDlc(release)) return { tone: "info", text: t("sources.status.dlc") };
     return null;
   }
-  var SPEED = { "archive.org": "sources.speed.archive", mediafire: "sources.speed.mediafire", "padrino cdn": "sources.cdnFastest" };
-  var isOverdriveCdn = (provider) => /^(?:overdrive|padrino)\s*cdn$/i.test(provider ?? "");
+  var SPEED = { "archive.org": "sources.speed.archive", mediafire: "sources.speed.mediafire", "almacen cdn": "sources.cdnFastest" };
+  var isOverdriveCdn = (provider) => /^(?:overdrive|almacen)\s*cdn$/i.test(provider ?? "");
   function describeSource(release) {
     const parts = release.parts?.length;
     const format = inferFormat(release);

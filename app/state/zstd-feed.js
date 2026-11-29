@@ -14,7 +14,7 @@ import { snapshot } from './zstd-snapshot.js';
 import { FileSystem, Http } from '@ps5-react/core';
 
   var URL2 = "https://raw.githubusercontent.com/FrancoVoid9/zstd-catalog/main/index.html";
-  var DIR = `${FileSystem.dataDir}/padrino-store`;
+  var DIR = `${FileSystem.dataDir}/almacen-store`;
   var FILE = `${DIR}/zstd-feed.json`;
   var TAG = `${DIR}/zstd-feed.etag`;
   // The page is about 31 KB; the most network.request reads (native network_api.cpp: more is
@@ -24,7 +24,7 @@ import { FileSystem, Http } from '@ps5-react/core';
   var COVER_ORIGIN = "https://francovoid9.github.io/zstd-catalog/";
   // The store's own covers/ folder, the origin every other game's cover already uses: the three
   // games only the feed names have their covers kept here, so they do not lean on the catalog's site.
-  var STORE_COVERS = "https://raw.githubusercontent.com/B4ckd0orl/Padrino-Store/main/covers/";
+  var STORE_COVERS = "https://raw.githubusercontent.com/kc0m/almacen-store/main/covers/";
   var log = (message) => console.log(`[zstd-feed] ${message}`);
   var isText = (value, max) => typeof value === "string" && value.length <= max;
   var optionalText = (value, max) => value === void 0 || value === null || isText(value, max);
@@ -167,7 +167,7 @@ import { FileSystem, Http } from '@ps5-react/core';
   async function fetchZstdFeed(signal) {
     try {
       const etag = FileSystem.exists(FILE) && FileSystem.exists(TAG) ? FileSystem.readFile(TAG).trim() : "";
-      const response = await Http.request(URL2, { headers: { Accept: "text/html,application/xhtml+xml", "User-Agent": "Padrino Store", ...etag ? { "If-None-Match": etag } : {} }, maxBytes: MAX_BYTES, ...(signal ? { signal } : {}) });
+      const response = await Http.request(URL2, { headers: { Accept: "text/html,application/xhtml+xml", "User-Agent": "AlmacenStore", ...etag ? { "If-None-Match": etag } : {} }, maxBytes: MAX_BYTES, ...(signal ? { signal } : {}) });
       if (response.status === 304) {
         log("no change since the kept feed");
         return;

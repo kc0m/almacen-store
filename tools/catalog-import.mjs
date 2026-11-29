@@ -28,7 +28,7 @@ const ROOT = new URL("..", import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, "
 const RELEASES = join(ROOT, "app", "data", "releases");
 const CATALOG = join(ROOT, "app", "data", "catalog.js");
 const FEED_URL = "https://raw.githubusercontent.com/saawant12/orbit-store-ps5/main/catalogue-v7.enc";
-const TMP = join(tmpdir(), "padrino-catalog");
+const TMP = join(tmpdir(), "almacen-catalog");
 const ENC_PATH = join(TMP, "catalogue.enc");
 const CACHE_PATH = join(TMP, "verify-cache.json");
 const REPORT_PATH = join(TMP, "import-report.json");
@@ -180,7 +180,7 @@ async function archiveCandidate(row) {
   for (let attempt = 0; attempt < 3; attempt++) {
     try {
       const res = await fetch(`https://archive.org/metadata/${encodeURIComponent(identifier)}`, {
-        headers: { "User-Agent": "PadrinoStore-CatalogImport/1.0" },
+        headers: { "User-Agent": "AlmacenStore-CatalogImport/1.0" },
         signal: AbortSignal.timeout(25000),
       });
       if (res.status === 429 || res.status === 503) {
@@ -204,7 +204,7 @@ async function archiveCandidate(row) {
   for (let attempt = 0; attempt < 3; attempt++) {
     try {
       const res = await fetch(row.url, {
-        headers: { Range: "bytes=0-15", "User-Agent": "PadrinoStore-CatalogImport/1.0" },
+        headers: { Range: "bytes=0-15", "User-Agent": "AlmacenStore-CatalogImport/1.0" },
         redirect: "follow",
         signal: AbortSignal.timeout(30000),
       });

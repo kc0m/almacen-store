@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
-# Single-instance preview launcher for Padrino Store.
+# Single-instance preview launcher for Almacén.
 # Invoked by both npm run preview and npm run dev. Keep all source/UI changes
-# intact, only terminate stale Padrino Store GUI instances and old live watchers.
+# intact, only terminate stale Almacén GUI instances and old live watchers.
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 
@@ -36,7 +36,7 @@ for entry in Path('/proc').iterdir():
         if not args:
             continue
         name = Path(args[0]).name
-        # Only touch this Padrino Store checkout's own GUI preview executable.
+        # Only touch this Almacén checkout's own GUI preview executable.
         own_preview = (name == 'ps5-react-preview' and
                        Path(args[0]).resolve() == preview_binary)
         # A leftover --watch process would launch a second window when a
@@ -52,7 +52,7 @@ for entry in Path('/proc').iterdir():
 for pid, kind in found:
     try:
         os.kill(pid, signal.SIGTERM)
-        print(f'Closing old Padrino Store {kind}: PID {pid}', flush=True)
+        print(f'Closing old Almacén {kind}: PID {pid}', flush=True)
     except ProcessLookupError:
         pass
 
@@ -74,7 +74,7 @@ for pid, kind in found:
             print(f'Closed unresponsive old {kind}: PID {pid}', flush=True)
         except ProcessLookupError:
             pass
-print(f'Previous Padrino Store previews closed: {len(found)}', flush=True)
+print(f'Previous Almacén previews closed: {len(found)}', flush=True)
 PY
 
 cd "$ROOT/ps5-react"

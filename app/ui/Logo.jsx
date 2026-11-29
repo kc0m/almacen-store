@@ -1,5 +1,6 @@
 // ../pub-game-store/native/ui/Logo.jsx
 // The store brand is sce_sys/icon0.png (the sticker), baked into the bundle like cdn-card.
+// MODIFIED: almacén wordmark.
 
 import '../assets/Inter-Regular.ttf';
 import { jsx, jsxs } from 'react/jsx-runtime';
@@ -17,7 +18,7 @@ import { px } from './scale.js';
     }
     return /* @__PURE__ */ (0, jsxs)(View, { style: { flexDirection: "row", alignItems: "center", gap: 12 }, children: [
       /* @__PURE__ */ (0, jsx)(Image, { source: brandIcon, resizeMode: "contain", style: ICON }),
-      /* @__PURE__ */ (0, jsx)(Text, { style: [{ fontFamily: "Inter-Regular", fontSize: 30, fontWeight: 600, letterSpacing: -0.85 }, { color }], children: "padrino" })
+      /* @__PURE__ */ (0, jsx)(Text, { style: [{ fontFamily: "Inter-Regular", fontSize: 30, fontWeight: 600, letterSpacing: -0.85 }, { color }], children: "almacén" })
     ] });
   }
 

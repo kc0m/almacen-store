@@ -99,23 +99,23 @@ jobs:
 
       - name: Package
         run: |
-          sudo bash packaging/make-exfat.sh ps5-react/dist/PPSA99059 PadrinoStore.exfat PADRINO
+          sudo bash packaging/make-exfat.sh ps5-react/dist/PPSA99059 AlmacenStore.exfat ALMACEN
           # The in-app updater fetches one name, for an image install: the image
           # alone at the root of update.zip.
-          zip -q -X -j update.zip PadrinoStore.exfat
+          zip -q -X -j update.zip AlmacenStore.exfat
           # update-app.zip: the full app folder, for a folder install (data/homebrew/PPSA99059).
           # The updater extracts it over the install dir with backup + rollback.
           (cd ps5-react/dist && zip -q -X -r "$GITHUB_WORKSPACE/update-app.zip" PPSA99059)
           unzip -l update.zip
           unzip -l update-app.zip | head -20
-          ls -l PadrinoStore.exfat update.zip update-app.zip ps5-react/dist/
+          ls -l AlmacenStore.exfat update.zip update-app.zip ps5-react/dist/
 
       - name: Upload
         uses: actions/upload-artifact@v4
         with:
-          name: Padrino Store
+          name: Almacén
           path: |
-            PadrinoStore.exfat
+            AlmacenStore.exfat
             update.zip
             update-app.zip
             ps5-react/dist/PPSA99059.receipt.json
@@ -139,7 +139,7 @@ jobs:
           run=${{ github.run_number }}
           sha=$(echo "$GITHUB_SHA" | cut -c1-7)
           tag="v1.$run"
-          assets="PadrinoStore.exfat update.zip update-app.zip"
+          assets="AlmacenStore.exfat update.zip update-app.zip"
           # Body: everything under "## Próxima release" until "## Archivo", else the file, else a one-liner.
           notes_file="$RUNNER_TEMP/release-notes.md"
           if [ -f CHANGELOG.md ]; then
@@ -152,7 +152,7 @@ jobs:
             sed -i '/./,$!d' "$notes_file"
           fi
           if [ ! -s "$notes_file" ]; then
-            echo "Padrino Store v1.$run — build $run ($sha)." > "$notes_file"
+            echo "Almacén v1.$run — build $run ($sha)." > "$notes_file"
           fi
           echo "Release notes preview:"; cat "$notes_file"
           if gh release view "$tag" >/dev/null 2>&1; then
@@ -160,7 +160,7 @@ jobs:
             gh release upload "$tag" $assets --clobber
           else
             gh release create "$tag" $assets --target "$GITHUB_SHA" \
-              --title "Padrino Store $tag" --notes-file "$notes_file"
+              --title "Almacén $tag" --notes-file "$notes_file"
           fi
           gh release view "$tag" --json tagName,isDraft,assets \
             --jq '"\(.tagName) draft=\(.isDraft) " + ([.assets[] | "\(.name) \(.size)"] | join(", "))'

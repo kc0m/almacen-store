@@ -11,7 +11,7 @@ set -euo pipefail
 
 app="${1:-}"
 out="${2:-}"
-label="${3:-PADRINO}"
+label="${3:-ALMACEN}"
 cluster="${4:-64K}"
 
 if [ -z "$app" ] || [ -z "$out" ]; then

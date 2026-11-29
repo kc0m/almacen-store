@@ -11,7 +11,7 @@ import { isRecord, readJSON } from './read-json.js';
 import { FileSystem, Http } from '@ps5-react/core';
 
   var URL2 = "https://raw.githubusercontent.com/B4ckd0orl/Padrino-Store/catalog/catalog-update.json";
-  var DIR = `${FileSystem.dataDir}/padrino-store`;
+  var DIR = `${FileSystem.dataDir}/almacen-store`;
   var FILE = `${DIR}/catalog-update.json`;
   var TAG = `${DIR}/catalog-update.etag`;
   // The most network.request reads (native network_api.cpp: more is refused before any request);
@@ -80,7 +80,7 @@ import { FileSystem, Http } from '@ps5-react/core';
   async function fetchUpdate(signal) {
     try {
       const etag = FileSystem.exists(FILE) && FileSystem.exists(TAG) ? FileSystem.readFile(TAG).trim() : "";
-      const response = await Http.request(URL2, { headers: { Accept: "application/json", "User-Agent": "Padrino Store", ...etag ? { "If-None-Match": etag } : {} }, maxBytes: MAX_BYTES, ...(signal ? { signal } : {}) });
+      const response = await Http.request(URL2, { headers: { Accept: "application/json", "User-Agent": "AlmacenStore", ...etag ? { "If-None-Match": etag } : {} }, maxBytes: MAX_BYTES, ...(signal ? { signal } : {}) });
       if (response.status === 304) {
         log("no change since the kept update");
         return;

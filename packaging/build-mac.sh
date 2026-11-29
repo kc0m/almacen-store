@@ -32,8 +32,8 @@ export PATH
 # The PS5 build does not link the desktop's libraries, but a MacPorts setup keeps
 # CMake away from a mixed Homebrew/MacPorts prefix when one is present.
 prefixes=
-if [ -d "$HOME/.local/padrino-sdl2" ]; then
-    prefixes=$HOME/.local/padrino-sdl2
+if [ -d "$HOME/.local/almacen-sdl2" ]; then
+    prefixes=$HOME/.local/almacen-sdl2
 fi
 if [ -x /opt/local/bin/cmake ]; then
     prefixes=${prefixes:+$prefixes:}/opt/local

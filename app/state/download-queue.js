@@ -149,7 +149,7 @@ import { VIKING_PAGE_PREFIX, VIKING_PREFIX, describeVikingCapture, linkPageMetad
     http,
     formats,
     dataDir,
-    stateDir: stateDir2 = `${dataDir}/padrino-store`,
+    stateDir: stateDir2 = `${dataDir}/almacen-store`,
     platform,
     notifications,
     power,
@@ -169,7 +169,7 @@ import { VIKING_PAGE_PREFIX, VIKING_PREFIX, describeVikingCapture, linkPageMetad
   }) {
     // An older build kept the queue under dataDir/overdrive; its file is still read once and moved.
     const legacy = `${dataDir}/overdrive/downloads.json`;
-    const directory = stateDir2 === `${dataDir}/padrino-store` || durable(fs, stateDir2) ? stateDir2 : `${dataDir}/padrino-store`;
+    const directory = stateDir2 === `${dataDir}/almacen-store` || durable(fs, stateDir2) ? stateDir2 : `${dataDir}/almacen-store`;
     const file = `${directory}/downloads.json`;
     const listeners4 = /* @__PURE__ */ new Set();
     sources ?? (sources = createSourceResolver({ http }));
@@ -291,7 +291,7 @@ import { VIKING_PAGE_PREFIX, VIKING_PREFIX, describeVikingCapture, linkPageMetad
         }
         const fetched = Math.min(entry.delivered, entry.total);
         // Every 30 s, how fast the console takes it: the one number that compares this with a
-        // download in Padrino Store.
+        // download in Almacén.
         if (looks % 10 === 0) {
           const before = sentBefore.get(id) ?? { delivered: 0, gets: 0, asked: 0 };
           sentBefore.set(id, { delivered: entry.delivered, gets: entry.gets || 0, asked: entry.asked || 0 });
@@ -609,7 +609,7 @@ import { VIKING_PAGE_PREFIX, VIKING_PREFIX, describeVikingCapture, linkPageMetad
     }
     const canInstall = () => Boolean(packages) && platform === "ps5";
     // PKG streaming (issue #50): a plain PKG goes by its link to the console's own download queue, which
-    // installs it in the background, with Padrino Store closed too, and with no copy on the drive first.
+    // installs it in the background, with Almacén closed too, and with no copy on the drive first.
     // Archives and game images stay here, as does anything the console refuses: that downloads as before.
     // The format is read from the file's first bytes, since most sources name none ("binary").
     var STREAMABLE = ["pkg", "fpkg", "binary"];
@@ -684,13 +684,13 @@ import { VIKING_PAGE_PREFIX, VIKING_PREFIX, describeVikingCapture, linkPageMetad
     var linkShapes = (link) => {
       const shapes = [{ name: "as it came", url: link.url }];
       if ((helper || typeof packages?.proxy === "function") && link.total)
-        shapes.push({ name: "through Padrino Store", proxied: "url" }, { name: "through Padrino Store on 127.0.0.1", proxied: "localUrl" });
+        shapes.push({ name: "through Almacén", proxied: "url" }, { name: "through Almacén on 127.0.0.1", proxied: "localUrl" });
       return shapes;
     };
-    // Padrino Store's own link to the package, or null when it cannot serve one. The helper first: its link
+    // Almacén's own link to the package, or null when it cannot serve one. The helper first: its link
     // keeps working once the app closes, which is the point of handing the package to the console. The
     // app's own server is the fallback (no loader on 9021, a helper that did not start), and then
-    // Padrino Store has to stay open until the console has it.
+    // Almacén has to stay open until the console has it.
     var proxyLink = async (job2, link) => {
       const file = job2.release.filename || job2.title;
       if (helper) {
@@ -785,9 +785,9 @@ import { VIKING_PAGE_PREFIX, VIKING_PREFIX, describeVikingCapture, linkPageMetad
         console.log(`[download-queue] ${job2.id}: not streamed, it already has a part file here`);
         return false;
       }
-      // The player asked for it in Padrino Store, with pause, resume and the install at the end.
+      // The player asked for it in Almacén, with pause, resume and the install at the end.
       if (job2.streamMode === "here") {
-        console.log(`[download-queue] ${job2.id}: downloading it in Padrino Store, as asked`);
+        console.log(`[download-queue] ${job2.id}: downloading it in Almacén, as asked`);
         return false;
       }
       let link;
@@ -2207,7 +2207,7 @@ import { VIKING_PAGE_PREFIX, VIKING_PREFIX, describeVikingCapture, linkPageMetad
         listener(snapshot());
         return () => listeners4.delete(listener);
       },
-      // `streamMode`: "console" hands a PKG to the PS5's own Downloads, "here" keeps it in Padrino Store;
+      // `streamMode`: "console" hands a PKG to the PS5's own Downloads, "here" keeps it in Almacén;
       // none tries the console first, as before the question existed.
       enqueue(game, release, root2, { streamMode } = {}) {
         const id = `${game.id}/${release.id}`;

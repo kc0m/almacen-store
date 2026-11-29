@@ -1,19 +1,19 @@
 name: Bug report
-description: Something in Padrino Store doesn't work as it should.
+description: Something in Almacén doesn't work as it should.
 title: "[Bug] "
 labels: ["bug"]
 body:
   - type: markdown
     attributes:
       value: |
-        Thanks for taking the time to report this. If Padrino Store doesn't show up on the home screen
-        or an update won't install, the [Troubleshooting](https://github.com/B4ckd0orl/Padrino-Store#troubleshooting)
+        Thanks for taking the time to report this. If Almacén doesn't show up on the home screen
+        or an update won't install, the [Troubleshooting](https://github.com/kc0m/almacen-store#troubleshooting)
         section may already have the answer.
 
   - type: input
     id: version
     attributes:
-      label: Padrino Store version
+      label: Almacén version
       description: It's shown next to the logo at the top of the app.
       placeholder: v1.0.1
     validations:
@@ -37,7 +37,7 @@ body:
   - type: dropdown
     id: location
     attributes:
-      label: Where is Padrino Store installed?
+      label: Where is Almacén installed?
       options:
         - USB drive (homebrew folder)
         - Internal storage (/data/homebrew)
@@ -50,12 +50,12 @@ body:
     attributes:
       label: Which part of the app?
       options:
-        - Installing or starting Padrino Store
+        - Installing or starting Almacén
         - Discover, Browse or search
         - Game page
         - Downloads
         - Files
-        - Updating Padrino Store
+        - Updating Almacén
         - Language or text
         - Something else
     validations:
@@ -74,7 +74,7 @@ body:
     attributes:
       label: How can we make it happen again?
       placeholder: |
-        1. Open Padrino Store
+        1. Open Almacén
         2. Go to ...
         3. Press ...
     validations:
@@ -98,7 +98,7 @@ body:
     attributes:
       label: Before you send it
       options:
-        - label: I'm on the [latest release](https://github.com/B4ckd0orl/Padrino-Store/releases/latest).
+        - label: I'm on the [latest release](https://github.com/kc0m/almacen-store/releases/latest).
           required: true
         - label: I searched the existing issues and this hasn't been reported yet.
           required: true

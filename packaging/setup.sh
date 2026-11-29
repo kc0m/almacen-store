@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Installs everything a fresh clone needs to preview, test and build Padrino Store.
+# Installs everything a fresh clone needs to preview, test and build Almacén.
 # Run it once, from the repository root (never on its own through npm install):
 #
 #   npm run setup
@@ -58,6 +58,6 @@ for tool in $tools; do
     printf '%-10s %s\n' "$tool" "$(command -v "$tool" || echo MISSING)"
 done
 echo
-echo "Ready. Next: npm run preview (desktop window), npm run build (Padrino.exfat)."
+echo "Ready. Next: npm run preview (desktop window), npm run build (Almacen.exfat)."
 echo "On macOS the :mac variants (preview:mac, dev:mac, build:mac) use ps5-react/.venv."
 echo "The first preview and the first build download and compile the pinned dependencies; that takes a while."

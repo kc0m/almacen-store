@@ -73,7 +73,7 @@ import { DownloadFormats, Platform, Text, View, motion } from '@ps5-react/core';
     const status = lacking ? "no-space" : stale ? "stale" : streamedOut ? "streamed" : download.status;
     // A new download first shows what the chosen source is and how to use it (DownloadTipsDialog);
     // resuming, installing or pausing one already queued goes straight on.
-    // A PKG goes to the PS5's own Downloads, in the background, or stays in Padrino Store: the player says
+    // A PKG goes to the PS5's own Downloads, in the background, or stays in Almacén: the player says
     // which before it starts, or once for every PKG (pkg-mode.js). A file that may turn out to be a PKG
     // (a ".binary") follows what was remembered, and tries the console first otherwise.
     const startNew = () => {

@@ -215,7 +215,7 @@ def drop_refused(update, bad):
 def publish(payload, version):
     # The contents API takes the body on stdin: an update near the 4 MB cap does not fit in
     # an argument. The branch is created from the built commit the first time.
-    repo = os.environ.get("GITHUB_REPOSITORY", "B4ckd0orl/Padrino-Store")
+    repo = os.environ.get("GITHUB_REPOSITORY", "kc0m/almacen-store")
     branch = "catalog"
     if gh("api", f"repos/{repo}/git/ref/heads/{branch}", "--jq", ".object.sha",
           check=False).returncode != 0:

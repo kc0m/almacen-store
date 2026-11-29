@@ -2,7 +2,7 @@
 // reconstructed from the esbuild bundle in eboot.bin
 
 import { jsx, jsxs } from 'react/jsx-runtime';
-import { useEffect, useState } from 'react';
+import { useEffect } from 'react';
 import { AppRegistry, FileSystem, FocusScope, ReleaseImages, View } from '@ps5-react/core';
 import { BrowsePage } from './browse/BrowsePage.jsx';
 import { DownloadsScreen } from './downloads/DownloadsScreen.jsx';
@@ -20,14 +20,12 @@ import { fetchZstdFeed } from './state/zstd-feed.js';
 import { forgeEngine } from './state/forge-live.js';
 import { isHomebrewId } from './state/homebrew.js';
 import { NavProvider, useIsImmersive, useNavActions, useNavState } from './state/nav.jsx';
-import { loadList, saveList } from './state/saved.js';
 import { StoreFreeze, StoreProvider, useStoreActions, useStoreState } from './state/store.jsx';
 import { Sidebar, SIDEBAR_W } from './ui/Sidebar.jsx';
 import { SettingsScreen } from './ui/SettingsScreen.jsx';
   import { Legend } from './ui/Legend.jsx';
   import { Bgm } from './ui/Bgm.jsx';
   import { UpdateDialog } from './ui/UpdateDialog.jsx';
-  import { StartupNotice } from './ui/StartupNotice.jsx';
   import { useInterfaceHaptics } from './ui/haptics.js';
   import { useInterfaceSounds } from './ui/sounds.js';
   import { useShowLibrary } from './ui/useSections.js';
@@ -73,8 +71,6 @@ import { SettingsScreen } from './ui/SettingsScreen.jsx';
   var UPDATE_DELAY_MS = 2e4;
   // A background fetch fired again after a resolution cancelled it (state/net-turn.js).
   var TURN_RETRY_MS = 3e3;
-  // The startup notice's marker: the version that saw it, in its own file under /data.
-  var NOTICE_FILE = "notice.json";
   function App() {
     useInterfaceSounds();
     useInterfaceHaptics();
@@ -153,44 +149,28 @@ import { SettingsScreen } from './ui/SettingsScreen.jsx';
       ] })
     );
   }
-  // The notice stands before the store itself: it mounts instead of the app, so nothing behind it —
-  // the update dialog among it, which mounts a few seconds in — can take focus while it is up.
-  // Shown when there is no marker (a fresh install) or the marker holds another version (an
-  // update); the CI stamps a new VERSION on every release, so each install and each update shows
-  // it exactly once and the relaunch after CONTINUAR goes straight in.
-  function Gate() {
-    const [shown, setShown] = (0, useState)(() => loadList(NOTICE_FILE, "startup notice").version !== VERSION);
-    if (!shown) return /* @__PURE__ */ (0, jsx)(App, {});
-    return /* @__PURE__ */ (0, jsx)(StartupNotice, { onDone: () => {
-      saveList(NOTICE_FILE, "startup notice", { seen: true, version: VERSION });
-      setShown(false);
-    } });
-  }
-  // The console shows sce_sys/pic0.png during launch, so this is the only screen the player
-  // ever waits on: the Gate shows the startup notice while this build has not been seen, and
-  // mounts the store straight after.
+  // The console shows sce_sys/pic0.png during launch, then the app opens straight into the store.
   function Boot() {
     return /* @__PURE__ */ (0, jsxs)(View, { style: { width: 1920, height: 1080, backgroundColor: "#0a0a0a" }, children: [
-      // The music lives above the Gate: it plays while the startup notice is up and never unmounts
-      // on the way into the store (Bgm.jsx: unmounting closes the player).
+      // The music wrapper stays above the store (Bgm.jsx: unmounting closes the player).
       /* @__PURE__ */ (0, jsx)(Bgm, {}),
-      /* @__PURE__ */ (0, jsx)(LocaleProvider, { children: /* @__PURE__ */ (0, jsx)(StoreProvider, { children: /* @__PURE__ */ (0, jsx)(NavProvider, { children: /* @__PURE__ */ (0, jsx)(Gate, {}) }) }) })
+      /* @__PURE__ */ (0, jsx)(LocaleProvider, { children: /* @__PURE__ */ (0, jsx)(StoreProvider, { children: /* @__PURE__ */ (0, jsx)(NavProvider, { children: /* @__PURE__ */ (0, jsx)(App, {}) }) }) })
     ] });
   }
   // Which build wrote this session of app.log: a draft rebuilt with the same version is otherwise
   // indistinguishable from the one before it.
-  console.log(`[padrino] version ${VERSION} build ${BUILD.commit}${BUILD.built ? ` ${BUILD.built}` : ""}`);
+  console.log(`[almacen] version ${VERSION} build ${BUILD.commit}${BUILD.built ? ` ${BUILD.built}` : ""}`);
   // The same files at another cluster size make an image of another size, so what app.log says about
   // the image is how a console test tells two drafts of one version apart. The free space is the
   // image's own slack, and the app reads its catalog files from this volume.
   try {
     const image = FileSystem.diskUsage(FileSystem.appDir);
-    console.log(`[padrino] image ${FileSystem.appDir}: ${(image.total / 1048576).toFixed(0)} MiB total, ` +
+    console.log(`[almacen] image ${FileSystem.appDir}: ${(image.total / 1048576).toFixed(0)} MiB total, ` +
       `${((image.total - image.free) / 1048576).toFixed(0)} MiB in use, ${(image.free / 1048576).toFixed(0)} MiB free`);
   } catch (error) {
-    console.log(`[padrino] image ${FileSystem.appDir}: usage not read: ${error.message}`);
+    console.log(`[almacen] image ${FileSystem.appDir}: usage not read: ${error.message}`);
   }
   // What the lists hold after the nightly update, if one was kept: a build whose catalog did not
   // arrive intact otherwise looks like a working one with games missing.
-  console.log(`[padrino] catalog: ${games.length} games, ${twins.length} editions`);
+  console.log(`[almacen] catalog: ${games.length} games, ${twins.length} editions`);
   AppRegistry.registerComponent("overdrive", () => () => /* @__PURE__ */ (0, jsx)(Boot, {}));

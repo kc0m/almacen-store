@@ -24,7 +24,7 @@ const url = 'https://raw.githubusercontent.com/FrancoVoid9/zstd-catalog/main/ind
 register(pathToFileURL(resolve(app, 'state/download-queue-test-loader.mjs')).href, pathToFileURL(`${root}/`).href);
 const {itemsOf, valid} = await import(pathToFileURL(resolve(app, 'state/zstd-feed.js')).href);
 
-const response = await fetch(url, {headers: {Accept: 'text/html,application/xhtml+xml', 'User-Agent': 'Padrino Store'}});
+const response = await fetch(url, {headers: {Accept: 'text/html,application/xhtml+xml', 'User-Agent': 'Almacén'}});
 if (!response.ok) throw new Error(`zstd-snapshot: HTTP ${response.status}`);
 const page = await response.text();
 const items = itemsOf(page);

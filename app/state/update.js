@@ -9,19 +9,19 @@ import { VERSION } from '../version.js';
 import { Archives, Downloads, FileSystem, Http, Platform } from '@ps5-react/core';
 
   var TITLE = "PPSA99059";
-  var FEED = "https://api.github.com/repos/B4ckd0orl/Padrino-Store/releases/latest";
+  var FEED = "https://api.github.com/repos/kc0m/almacen-store/releases/latest";
   // Espejo del mismo JSON del release, servido desde raw.githubusercontent: si api.github.com
   // no responde desde la consola (DNS, límite de peticiones, caída), el check sigue teniendo dónde mirar.
-  var FEED_MIRROR = "https://raw.githubusercontent.com/B4ckd0orl/Padrino-Store/main/update-feed.json";
-  var FEED_OVERRIDES = [`${FileSystem.dataDir}/padrino-store/update-feed`, `/data/ps5-react/${TITLE}/padrino-store/update-feed`];
+  var FEED_MIRROR = "https://raw.githubusercontent.com/kc0m/almacen-store/main/update-feed.json";
+  var FEED_OVERRIDES = [`${FileSystem.dataDir}/almacen-store/update-feed`, `/data/ps5-react/${TITLE}/almacen-store/update-feed`];
   function location() {
-    if (Platform.OS !== "ps5") return { installDir: `${FileSystem.dataDir}/homebrew/${TITLE}`, workDir: `${FileSystem.dataDir}/padrino-update` };
+    if (Platform.OS !== "ps5") return { installDir: `${FileSystem.dataDir}/homebrew/${TITLE}`, workDir: `${FileSystem.dataDir}/almacen-update` };
     return locateInstall({ http: Http, fs: FileSystem, title: TITLE, roots: storageRoots });
   }
   // One package carries an update: the image alone, for an image install; the full app folder,
   // for a folder install (the updater swaps it in with backup + rollback and relaunches).
   function assetFor({ image, installDir }) {
-    if (Platform.OS !== "ps5") return "PadrinoStore-desktop.zip";
+    if (Platform.OS !== "ps5") return "AlmacenStore-desktop.zip";
     if (image) return "update.zip";
     return installDir ? "update-app.zip" : null;
   }
@@ -51,7 +51,7 @@ import { Archives, Downloads, FileSystem, Http, Platform } from '@ps5-react/core
       version: VERSION,
       feed: feeds,
       asset: assetFor(install),
-      marker: `${FileSystem.dataDir}/padrino-store/pending-image.json`,
+      marker: `${FileSystem.dataDir}/almacen-store/pending-image.json`,
       ...install
     });
   }
@@ -84,7 +84,7 @@ import { Archives, Downloads, FileSystem, Http, Platform } from '@ps5-react/core
           failures = 0;
           schedule(REFRESH_MS);
         } catch (error2) {
-          console.log(`padrino: update check failed: ${error2.message}`);
+          console.log(`almacen: update check failed: ${error2.message}`);
           if (cancelled) return;
           schedule(RETRY_MS[Math.min(failures, RETRY_MS.length - 1)]);
           failures++;

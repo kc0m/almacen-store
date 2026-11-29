@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { loadList, saveList } from './saved.js';
 
   // Where a PKG downloads: in the background through the PS5's own Downloads, where it keeps going
-  // once Padrino Store is closed and the console is free for anything else, or in Padrino Store as before,
+  // once Almacén is closed and the console is free for anything else, or in Almacén as before,
   // with its pause, resume and install at the end. "ask" puts the question before each download; a
   // choice remembered there, or made in Settings, answers it from then on. Kept in settings.json.
   var MODES = ["ask", "app", "console"];

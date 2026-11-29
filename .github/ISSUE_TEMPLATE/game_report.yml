@@ -7,7 +7,7 @@ body:
     id: game
     attributes:
       label: Game
-      description: The name exactly as it appears in Padrino Store.
+      description: The name exactly as it appears in Almacén.
       placeholder: Castlevania Dominus Collection
     validations:
       required: true
@@ -35,7 +35,7 @@ body:
   - type: input
     id: version
     attributes:
-      label: Padrino Store version
+      label: Almacén version
       placeholder: v1.0.1
     validations:
       required: true

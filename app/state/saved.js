@@ -5,7 +5,7 @@ import { useEffect, useState } from 'react';
 import { SAVED_FILES, isRecord, isStringList, readJSON } from './read-json.js';
 import { FileSystem } from '@ps5-react/core';
 
-  var dir = `${FileSystem.dataDir}/padrino-store`;
+  var dir = `${FileSystem.dataDir}/almacen-store`;
   function loadList(name, what) {
     const valid = SAVED_FILES[name] ?? isStringList;
     return readJSON(
@@ -13,19 +13,17 @@ import { FileSystem } from '@ps5-react/core';
       `${dir}/${name}`,
       valid === isRecord ? {} : [],
       valid,
-      (message) => console.log(`padrino: ${what}: ${message}`)
+      (message) => console.log(`almacen: ${what}: ${message}`)
     );
   }
-  // The marker decides whether the startup notice shows on the next launch, so its write is one
-  // of the sync'd ones: a crash right after CONTINUAR must not lose it.
-  var SYNCED = /* @__PURE__ */ new Set(["settings.json", "wishlist.json", "notice.json"]);
+  var SYNCED = /* @__PURE__ */ new Set(["settings.json", "wishlist.json"]);
   function saveList(name, what, list) {
     try {
       FileSystem.mkdir(dir, { recursive: true });
       FileSystem.writeFile(`${dir}/${name}.tmp`, JSON.stringify(list), { sync: SYNCED.has(name) });
       FileSystem.rename(`${dir}/${name}.tmp`, `${dir}/${name}`);
     } catch (error2) {
-      console.log(`padrino: ${what} not saved: ${error2.message}`);
+      console.log(`almacen: ${what} not saved: ${error2.message}`);
     }
   }
   function savedList(name, what) {

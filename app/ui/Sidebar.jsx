@@ -1,4 +1,4 @@
-// Padrino Store — icon rail sidebar (88px) with flyout labels, console-native.
+// Almacén — icon rail sidebar (88px) with flyout labels, console-native.
 // MODIFIED: settings opens as a full screen (SettingsScreen), not a SideSheet.
 
 import '../assets/Inter-Regular.ttf';

@@ -1,6 +1,6 @@
 // Shown before a new download starts: what the chosen source is, what to watch for with it, and
 // tips for choosing one behind a dropdown, so the provider's browser page opens only once the player
-// has read it and pressed Continue. Padrino Store skin: warm gold hairlines, source-type badge.
+// has read it and pressed Continue. Almacén skin: warm gold hairlines, source-type badge.
 
 import '../assets/Inter-Regular.ttf';
 import { Fragment, jsx, jsxs } from 'react/jsx-runtime';

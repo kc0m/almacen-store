@@ -1,4 +1,4 @@
-// Padrino Store — background music: "Morning Coffee" by HoliznaCC0 (CC0 1.0 Universal).
+// Almacén — background music: "Morning Coffee" by HoliznaCC0 (CC0 1.0 Universal).
 // Source: https://freemusicarchive.org/track/morning-coffee — public domain, no attribution required.
 // Plays via <Video> (audio-only, repeat). Must stay mounted: unmounting closes the player.
 // MODIFIED: the music is a setting, on unless the player turns it off in Settings — while it is

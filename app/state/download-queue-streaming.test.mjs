@@ -252,7 +252,7 @@ test("a refused link with a query has the host's own answer beside it", async ()
   assert.equal(fixture.installs[3].path, '/data/downloads/files/game.pkg');
   assert.ok(lines.some(line => line.includes('the host answers 206 to a one-byte range')), lines.join('\n'));
   assert.ok(lines.some(line => line.includes('its query names b, a')), lines.join('\n'));
-  assert.ok(lines.some(line => line.includes('offered it again through Padrino Store to the console: http://192.168.1.20:41000/')), lines.join('\n'));
+  assert.ok(lines.some(line => line.includes('offered it again through Almacén to the console: http://192.168.1.20:41000/')), lines.join('\n'));
 });
 
 // Closed and opened again, the app serves the same URL on the same token and port, so the console's
@@ -372,7 +372,7 @@ test('outside the PS5 nothing is probed', async () => {
   assert.equal(fixture.installs.length, 0);
 });
 
-// The helper payload (pkg-helper.js) serves the package once Padrino Store has closed: the console's
+// The helper payload (pkg-helper.js) serves the package once Almacén has closed: the console's
 // download goes on while the player uses the console for anything else.
 function fakeHelper({fails = false, running = false, delivered = () => 0} = {}) {
   const added = [], removed = [];
@@ -392,7 +392,7 @@ function fakeHelper({fails = false, running = false, delivered = () => 0} = {}) 
 }
 const HELPER_LAN = 'http://192.168.1.20:42000/' + 'e'.repeat(64) + '/game.pkg';
 
-test('a refused link goes to the helper, so Padrino Store can close while the console downloads it', async () => {
+test('a refused link goes to the helper, so Almacén can close while the console downloads it', async () => {
   const helper = fakeHelper();
   const fixture = harness({console: url => url.includes(':42000/') ? 'accepted' : 'refused', format: 'pkg', helper});
   const job = await settled(fixture);
@@ -420,7 +420,7 @@ test('a helper that does not start leaves the app serving it, which has to stay 
   assert.ok(lines.some(line => line.includes('the package helper did not start')), lines.join('\n'));
 });
 
-test('a download asked for in Padrino Store is never handed to the console', async () => {
+test('a download asked for in Almacén is never handed to the console', async () => {
   const helper = fakeHelper();
   const fixture = harness({console: 'refused', format: 'pkg', helper, streamMode: 'here'});
   const job = await settled(fixture);

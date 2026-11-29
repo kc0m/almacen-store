@@ -107,7 +107,7 @@ test('another drive in the same port is still refused', async () => {
 test('a task saved before the id file resumes on its drive and takes the id', async () => {
   const machine = console_();
   const id = await pausedOnUsb(machine);
-  const state = '/data/padrino-store/downloads.json';
+  const state = '/data/almacen-store/downloads.json';
   const saved = JSON.parse(machine.files.get(state));
   saved.jobs[0].rootIdentity = 'dev1:root';
   machine.files.set(state, JSON.stringify(saved));

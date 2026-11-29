@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Builds the PS5 app and packages it as Padrino.exfat, the same steps as
+# Builds the PS5 app and packages it as Almacen.exfat, the same steps as
 # .github/workflows/build.yml, on this machine. Run it through npm from the
 # repository root:
 #
@@ -42,10 +42,10 @@ echo "→ building the PS5 app with LLVM at $llvm"
 (cd "$root/ps5-react" && python3 tools/build_ps5.py --app-dir "$root/app" --llvm "$llvm")
 [ "$package" = 1 ] || exit 0
 
-echo "→ packaging Padrino.exfat (sudo: the image is mounted to fill it)"
-sudo bash "$root/packaging/make-exfat.sh" "$root/ps5-react/dist/PPSA99059" "$root/Padrino.exfat" PADRINO
-sudo chown "$(id -u):$(id -g)" "$root/Padrino.exfat"
+echo "→ packaging Almacen.exfat (sudo: the image is mounted to fill it)"
+sudo bash "$root/packaging/make-exfat.sh" "$root/ps5-react/dist/PPSA99059" "$root/Almacen.exfat" ALMACEN
+sudo chown "$(id -u):$(id -g)" "$root/Almacen.exfat"
 # The in-app updater fetches one name, for an image install: the image alone at the root of update.zip.
 rm -f "$root/update.zip"
-zip -q -X -j "$root/update.zip" "$root/Padrino.exfat"
-ls -l "$root/Padrino.exfat" "$root/update.zip"
+zip -q -X -j "$root/update.zip" "$root/Almacen.exfat"
+ls -l "$root/Almacen.exfat" "$root/update.zip"

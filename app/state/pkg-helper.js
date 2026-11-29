@@ -1,5 +1,5 @@
 // The package helper: the server that hands a PKG to the PS5's own Downloads (pkg_proxy.cpp), run as
-// a payload of its own so the console keeps fetching after Padrino Store closes. The app starts it once
+// a payload of its own so the console keeps fetching after Almacén closes. The app starts it once
 // (Packages.startHelper) and talks to it over HTTP on 127.0.0.1 with a secret only this console knows;
 // a later session finds the same helper again on the port and secret kept in pkg-helper.json, or
 // starts a new one there when the console restarted in between.

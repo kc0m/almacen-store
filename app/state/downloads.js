@@ -12,7 +12,7 @@ import { createPkgHelper } from './pkg-helper.js';
 import { Archives, BrowserCapture, DownloadFormats, Downloads, FileSystem, Http, Linking, Notifications, Packages, Platform, Power } from '@ps5-react/core';
 
   var instance;
-  var mocked = () => Platform.OS !== "ps5" && FileSystem.exists(`${FileSystem.dataDir}/padrino-store/mock-downloads`);
+  var mocked = () => Platform.OS !== "ps5" && FileSystem.exists(`${FileSystem.dataDir}/almacen-store/mock-downloads`);
   var stateDir = Platform.OS === "ps5" ? "/data/ps5-react/PPSA99059/queue" : void 0;
   var downloadQueue = () => instance ?? (instance = mocked() ? createMockDownloadQueue() : createDownloadQueue({
     fs: FileSystem,

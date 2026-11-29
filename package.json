@@ -1,14 +1,14 @@
 {
-  "name": "padrino-store",
+  "name": "almacen-store",
   "private": true,
-  "description": "Padrino Store, a PS5 game store. The scripts wrap the ps5-react build for this app.",
+  "description": "Almacén, a PS5 game store. Scripts wrap the ps5-react build for this app.",
   "//": [
     "JSON has no comments; npm ignores this key.",
     "",
     "setup      Run once after cloning. Installs every dependency: the apt or Homebrew packages",
     "           for the preview, the PS5 build and the tests (asks for sudo on Linux), Pillow, and",
     "           the framework's npm packages. See packaging/setup.sh.",
-    "build      Builds the PS5 app, then packages Padrino.exfat and update.zip here, like the",
+    "build      Builds the PS5 app, then packages Almacen.exfat and update.zip here, like the",
     "           GitHub workflow. Needs LLVM 18, cmake, ninja, nasm, exfatprogs; asks for sudo",
     "           to mount the image while filling it. See packaging/build.sh.",
     "build:app  The PS5 build only, into ps5-react/dist/PPSA99059. No sudo.",
@@ -20,7 +20,7 @@
     "            doctor:mac run through that venv, with LLVM 18, Node and the MacPorts/SDL2",
     "            libraries when present. The commands above stay unchanged for other hosts.",
     "build:mac  The PS5 app only, through that venv, into ps5-react/dist/PPSA99059. No sudo.",
-    "package:mac  Local only: builds Padrino.exfat from the app above with newfs_exfat/hdiutil.",
+    "package:mac  Local only: builds Almacen.exfat from the app above with newfs_exfat/hdiutil.",
     "             It writes no update.zip; the CI keeps producing that on Linux.",
     "image:mac  build:mac, then package:mac.",
     "",
@@ -39,7 +39,7 @@
     "preview:mac": "cd ps5-react && CC=clang CXX=clang++ sh tools/mac-run.sh preview --app-dir ../app",
     "dev:mac": "cd ps5-react && CC=clang CXX=clang++ sh tools/mac-run.sh preview --app-dir ../app --watch",
     "build:mac": "bash packaging/build-mac.sh",
-    "package:mac": "bash packaging/make-exfat-mac.sh ps5-react/dist/PPSA99059 Padrino.exfat PADRINO",
+    "package:mac": "bash packaging/make-exfat-mac.sh ps5-react/dist/PPSA99059 Almacen.exfat ALMACEN",
     "image:mac": "npm run build:mac && npm run package:mac"
   }
 }

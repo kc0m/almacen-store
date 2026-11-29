@@ -172,7 +172,7 @@ import { releaseAwake, requestAwake } from './keep-awake.js';
     now = Date.now,
     wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms))
   }) {
-    const directory = stateDir ?? `${fs.dataDir}/padrino-store`;
+    const directory = stateDir ?? `${fs.dataDir}/almacen-store`;
     const file = `${directory}/forge.json`;
     let records = load();
     // Whatever was still running when the app closed is written back as interrupted right away,

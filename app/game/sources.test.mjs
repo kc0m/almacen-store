@@ -9,16 +9,16 @@ const { describeSource, preferredRelease, sourceSections } = await import('./sou
 // same health — the plain one first in the list, so only the format can move the recommendation.
 const plain = {
   id: 'plain',
-  provider: 'Padrino CDN',
-  url: 'https://cdn.padrino.example/games/Fixture.zip',
+  provider: 'Almacén CDN',
+  url: 'https://cdn.almacen.example/games/Fixture.zip',
   label: 'USA 10.xx',
   version: 'v1.00',
   sizeBytes: 1073741824,
 };
 const image = {
   id: 'image',
-  provider: 'Padrino CDN',
-  url: 'https://cdn.padrino.example/games/Fixture.exfat',
+  provider: 'Almacén CDN',
+  url: 'https://cdn.almacen.example/games/Fixture.exfat',
   label: 'USA 10.xx',
   version: 'v1.00',
   sizeBytes: 1073741824,
@@ -40,7 +40,7 @@ test('the recommendation never crosses a safety gate for the format', () => {
 });
 
 test('sections list exFAT images first and leave the rest in their own order', () => {
-  const third = { ...plain, id: 'third', url: 'https://cdn.padrino.example/games/Other.rar' };
+  const third = { ...plain, id: 'third', url: 'https://cdn.almacen.example/games/Other.rar' };
   const direct = sourceSections([plain, image, third]).find((section) => section.group === 'direct');
   assert.deepEqual(direct.items.map((item) => item.index), [1, 0, 2],
     'the image first, the others where the list had them');

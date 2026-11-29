@@ -35,7 +35,7 @@ import { join } from "node:path";
 
 const ROOT = new URL("..", import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, "$1");
 const CATALOG = join(ROOT, "app", "data", "catalog.js");
-const TMP = join(tmpdir(), "padrino-catalog");
+const TMP = join(tmpdir(), "almacen-catalog");
 const REPORT_PATH = join(TMP, "backfill-report.json");
 const CACHE_PATH = join(TMP, "backfill-cache.json");
 // Decoded copy of the local store feed. Optional: without it the run just uses

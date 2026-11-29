@@ -382,7 +382,7 @@ async function verify(url) {
   if (target) {
     try {
       const response = await fetch(`https://archive.org/metadata/${encodeURIComponent(target.item)}`, {
-        headers: { "User-Agent": "PadrinoStore-LinkImport/1.0" },
+        headers: { "User-Agent": "AlmacenStore-LinkImport/1.0" },
         signal: AbortSignal.timeout(25000),
       });
       if (response.status === 404) return false;
@@ -398,13 +398,13 @@ async function verify(url) {
   try {
     const response = await fetch(url, {
       method: "HEAD",
-      headers: { "User-Agent": "PadrinoStore-LinkImport/1.0" },
+      headers: { "User-Agent": "AlmacenStore-LinkImport/1.0" },
       redirect: "follow",
       signal: AbortSignal.timeout(20000),
     });
     if (response.status === 200 || response.status === 206) return true;
     if (response.status === 405) { // some hosts reject HEAD: ask for the first bytes instead
-      const ranged = await fetch(url, { headers: { Range: "bytes=0-15", "User-Agent": "PadrinoStore-LinkImport/1.0" }, signal: AbortSignal.timeout(20000) });
+      const ranged = await fetch(url, { headers: { Range: "bytes=0-15", "User-Agent": "AlmacenStore-LinkImport/1.0" }, signal: AbortSignal.timeout(20000) });
       await ranged.arrayBuffer();
       return ranged.status === 200 || ranged.status === 206;
     }

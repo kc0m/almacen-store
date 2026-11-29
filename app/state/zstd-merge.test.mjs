@@ -33,7 +33,7 @@ test('a feed kept while the store runs merges into this session, and a second ti
         links: ['https://gofile.io/d/newgame'], ampr: 'v0.3.3', firmware: '1.00+', credits: '', notes: ''},
     ],
   };
-  files.set('/data/padrino-store/zstd-feed.json', JSON.stringify(feed));
+  files.set('/data/almacen-store/zstd-feed.json', JSON.stringify(feed));
 
   assert.deepEqual(mergeZstdNow(), {written: 2, files: 2, made: 1, flagged: 2});
 
@@ -85,7 +85,7 @@ test('a feed already merged is not scanned again', () => {
         links: ['https://gofile.io/d/scannedonce'], ampr: 'v0.3.3', firmware: '1.00+', credits: '', notes: ''},
     ],
   };
-  files.set('/data/padrino-store/zstd-feed.json', JSON.stringify(feed));
+  files.set('/data/almacen-store/zstd-feed.json', JSON.stringify(feed));
 
   mergeZstdNow();
   const scanned = reads;

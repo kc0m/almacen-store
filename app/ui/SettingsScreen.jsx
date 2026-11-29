@@ -1,4 +1,4 @@
-// Padrino Store — Settings screen: full-width rail (categories) + detail pane.
+// Almacén — Settings screen: full-width rail (categories) + detail pane.
 // Replaces the old SideSheet overlay with a console-native layout.
 // MODIFIED: Type from phone category.
 
@@ -40,7 +40,7 @@ import { FileSystem, FocusScope, Linking, ScrollView, Text, View, motion, transi
   var SETTINGS_HINTS = [HINT.select, HINT.back];
   // The broken-link report: the settings screen cannot know which link failed, so it opens the
   // store's own form straight away and the form asks for the game and the address.
-  var REPORT_URL = "https://github.com/B4ckd0orl/Padrino-Store/issues/new?template=broken-link.yml&title=%5BBroken%20link%5D%20";
+  var REPORT_URL = "https://github.com/kc0m/almacen-store/issues/new?template=broken-link.yml&title=%5BBroken%20link%5D%20";
 
   function CategoryRow({ icon, label, detail: detail2, current, focusKey, autoFocus, onPress }) {
     const focused = useIsFocused();
@@ -182,7 +182,7 @@ import { FileSystem, FocusScope, Linking, ScrollView, Text, View, motion, transi
     ] });
   }
 
-  // Where a PKG downloads (pkg-mode.js): asked each time, in Padrino Store, or in the background on the PS5.
+  // Where a PKG downloads (pkg-mode.js): asked each time, in Almacén, or in the background on the PS5.
   function PkgModeSegment({ mode, chosen }) {
     const t2 = useT();
     return /* @__PURE__ */ (0, jsxs)(View, { focusKey: `settings:pkg:${mode}`, autoFocus: chosen, onPress: () => setPkgMode(mode), style: { position: "relative", flex: 1, height: SEGMENT_H, borderRadius: RADIUS_PILL, backgroundColor: colors.surface2 }, children: [

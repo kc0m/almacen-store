@@ -10,7 +10,7 @@ import { formatBytes } from './size.js';
   var STUCK_LAUNCHES = 2;
   var BUDGET_MS = 8;
   var CHANGES_PER_FRAME = 8;
-  var log = (message) => console.log(`padrino: update ${message}`);
+  var log = (message) => console.log(`almacen: update ${message}`);
   var ImageReplaceError = class extends Error {
   };
   function newer(a, b) {
@@ -31,7 +31,7 @@ import { formatBytes } from './size.js';
       for (const url of feeds) {
         let release;
         try {
-          const response = await http.request(url, { headers: { Accept: "application/vnd.github+json", "User-Agent": "PadrinoStore" }, maxBytes: 1024 ** 2 });
+          const response = await http.request(url, { headers: { Accept: "application/vnd.github+json", "User-Agent": "AlmacenStore" }, maxBytes: 1024 ** 2 });
           if (!response.ok) throw new Error(`Update feed ${url} answered HTTP ${response.status}`);
           release = await response.json();
         } catch (error2) {
@@ -50,7 +50,7 @@ import { formatBytes } from './size.js';
         // tamaño es la referencia con la que la instalación comprueba que la extracción rindió el
         // archivo entero antes de sustituir la imagen instalada. Si el release no la publica, la
         // referencia queda en null y la instalación sigue como siempre.
-        const imageAsset = (release.assets || []).find((item) => item.name === "PadrinoStore.exfat");
+        const imageAsset = (release.assets || []).find((item) => item.name === "AlmacenStore.exfat");
         return { version: release.tag_name.replace(/^v/, ""), notes: release.body || "", url: file.browser_download_url, size: file.size, sha256, imageSize: imageAsset?.size ?? null };
       }
       throw lastError ?? new Error("No update feed answered");

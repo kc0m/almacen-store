@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="app/sce_sys/pic0.png" alt="Padrino Store" width="100%">
+  <img src="app/sce_sys/pic0.png" alt="Almacén" width="100%">
 </p>
 
 <p align="center">
@@ -7,22 +7,24 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/B4ckd0orl/Padrino-Store/releases/latest"><img src="https://img.shields.io/github/v/release/B4ckd0orl/Padrino-Store?style=for-the-badge&label=release&labelColor=1e1e1e&color=e09f3e" alt="Última release" width="170"></a>
-  <a href="https://github.com/B4ckd0orl/Padrino-Store/releases"><img src="https://img.shields.io/github/downloads/B4ckd0orl/Padrino-Store/total?style=for-the-badge&label=downloads&labelColor=1e1e1e&color=e09f3e" alt="Descargas totales" width="185"></a>
-  <a href="https://github.com/B4ckd0orl/Padrino-Store/actions/workflows/build.yml"><img src="https://img.shields.io/github/actions/workflow/status/B4ckd0orl/Padrino-Store/build.yml?branch=main&style=for-the-badge&label=build&labelColor=1e1e1e&color=e09f3e" alt="Estado del build" width="160"></a>
+  <a href="https://github.com/kc0m/almacen-store/releases/latest"><img src="https://img.shields.io/github/v/release/kc0m/almacen-store?style=for-the-badge&label=release&labelColor=1e1e1e&color=e09f3e" alt="Última release" width="170"></a>
+  <a href="https://github.com/kc0m/almacen-store/releases"><img src="https://img.shields.io/github/downloads/kc0m/almacen-store/total?style=for-the-badge&label=downloads&labelColor=1e1e1e&color=e09f3e" alt="Descargas totales" width="185"></a>
+  <a href="https://github.com/kc0m/almacen-store/actions/workflows/build.yml"><img src="https://img.shields.io/github/actions/workflow/status/kc0m/almacen-store/build.yml?branch=main&style=for-the-badge&label=build&labelColor=1e1e1e&color=e09f3e" alt="Estado del build" width="160"></a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/B4ckd0orl/Padrino-Store/releases/latest/download/PadrinoStore.exfat"><img src="https://img.shields.io/badge/Descargar-PadrinoStore.exfat-e09f3e?style=for-the-badge&labelColor=1e1e1e&color=1e1e1e" alt="Descargar PadrinoStore.exfat" width="400"></a>
+  <a href="https://github.com/kc0m/almacen-store/releases/latest/download/AlmacenStore.exfat"><img src="https://img.shields.io/badge/Descargar-Almacen-e09f3e?style=for-the-badge&labelColor=1e1e1e&color=1e1e1e" alt="Descargar Almacen" width="400"></a>
   <br>
-  <sub>Imagen para instalación con ShadowMount+ · También disponible <a href="https://github.com/B4ckd0orl/Padrino-Store/releases/latest/download/update-app.zip"><b>update-app.zip</b></a> para instalación por carpeta</sub>
+  <sub>Imagen para instalación con ShadowMount+ · También disponible <a href="https://github.com/kc0m/almacen-store/releases/latest/download/update-app.zip"><b>update-app.zip</b></a> para instalación por carpeta</sub>
 </p>
 
 ---
 
 ## Qué es
 
-Padrino Store es una aplicación homebrew para PS5 que funciona como tienda de juegos: navegás un catálogo de más de 2.400 títulos con portadas, puntuaciones y filtros, y los descargás directo al disco de la consola. Sin PC intermedia, sin pasos extra.
+Almacén es una aplicación homebrew para PS5 que funciona como tienda de juegos: navegás un catálogo de más de 2.400 títulos con portadas, puntuaciones y filtros, y los descargás directo al disco de la consola. Sin PC intermedia, sin pasos extra.
+
+> Basado en [Padrino Store](https://github.com/B4ckd0orl/Padrino-Store) de B4ckd0orl.
 
 ---
 
@@ -89,8 +91,8 @@ Elegí el método según cómo quieras instalar:
 
 <br>
 
-1. **Descargá `PadrinoStore.exfat`** desde la
-   [última release](https://github.com/B4ckd0orl/Padrino-Store/releases/latest).
+1. **Descargá `AlmacenStore.exfat`** desde la
+   [última release](https://github.com/kc0m/almacen-store/releases/latest).
    Es el único archivo que necesitás: no lo descomprimas ni le cambies la extensión.
 
 2. **Copialo a un pendrive exFAT**, dentro de una carpeta llamada exactamente `homebrew`
@@ -99,17 +101,17 @@ Elegí el método según cómo quieras instalar:
    ```text
    Pendrive
    └── homebrew
-       └── PadrinoStore.exfat
+       └── AlmacenStore.exfat
    ```
 
 3. **Conectá el pendrive a la PS5.** ShadowMount+ detecta el archivo solo, lo monta e
    instala; te avisa con una notificación cuando termina.
 
-4. **Abrí Padrino Store desde la pantalla de inicio.**
+4. **Abrí Almacén desde la pantalla de inicio.**
 
 > [!TIP]
 > ¿Preferís FTP? Subí el `.exfat` al interior de la consola, también a una carpeta
-> `homebrew`: `/data/homebrew/PadrinoStore.exfat`.
+> `homebrew`: `/data/homebrew/AlmacenStore.exfat`.
 
 </details>
 
@@ -119,7 +121,7 @@ Elegí el método según cómo quieras instalar:
 <br>
 
 1. **Descargá `update-app.zip`** desde la
-   [última release](https://github.com/B4ckd0orl/Padrino-Store/releases/latest).
+   [última release](https://github.com/kc0m/almacen-store/releases/latest).
 
 2. **Conectate por FTP** a tu PS5 y navegá a `/data/homebrew/`.
 
@@ -134,7 +136,7 @@ Elegí el método según cómo quieras instalar:
        └── ...
    ```
 
-4. **Abrí Padrino Store desde la pantalla de inicio** (o desde tu launcher de homebrew).
+4. **Abrí Almacén desde la pantalla de inicio** (o desde tu launcher de homebrew).
 
 </details>
 
@@ -172,7 +174,7 @@ en el disco donde está instalada.
 - Confirmá que **ShadowMount+ esté corriendo** (aparece su notificación al iniciar).
 - La carpeta tiene que llamarse **`homebrew`**, en minúsculas y en la **raíz** del pendrive.
 - Revisá que el archivo termine en **`.exfat`**: si tu PC esconde extensiones puede haberte
-  quedado `PadrinoStore.exfat.zip`, y eso no se instala.
+  quedado `AlmacenStore.exfat.zip`, y eso no se instala.
 - Esperá un minuto: ShadowMount+ espera a que termine de copiarse antes de montar.
 
 </details>
@@ -189,13 +191,13 @@ en el disco donde está instalada.
 </details>
 
 <details>
-<summary><b>Padrino Store abre pero la página no carga</b></summary>
+<summary><b>Almacén abre pero la página no carga</b></summary>
 
 <br>
 
-- Suele ser una copia dañada o incompleta de **`PadrinoStore.exfat`**. Borrá el archivo de
+- Suele ser una copia dañada o incompleta de **`AlmacenStore.exfat`**. Borrá el archivo de
   la carpeta `homebrew` **y** el icono de la pantalla de inicio (como arriba), y descargalo
-  otra vez desde la [última release](https://github.com/B4ckd0orl/Padrino-Store/releases/latest).
+  otra vez desde la [última release](https://github.com/kc0m/almacen-store/releases/latest).
 - Copialo de nuevo con **PS5Upload** (o el método que uses) y comprobá que el tamaño del
   archivo coincida con el que figura en GitHub.
 
@@ -226,7 +228,7 @@ Cuando pasa esto, todavía no se cambió nada.
 
 <br>
 
-**Por imagen**: borrá `PadrinoStore.exfat` de la carpeta `homebrew` **primero**, y después
+**Por imagen**: borrá `AlmacenStore.exfat` de la carpeta `homebrew` **primero**, y después
 borrá el icono de la pantalla de inicio. Al revés ShadowMount+ vuelve a encontrar el archivo
 y te repone el icono.
 
@@ -259,7 +261,7 @@ y te repone el icono.
 
 En CI corre en `ubuntu-24.04` con clang 18. **Cada push a `main`** construye y publica
 una release automáticamente: el tag es `v1.<run_number>` (siempre creciente), y la release
-incluye `PadrinoStore.exfat`, `update.zip` (imagen) y `update-app.zip` (carpeta).
+incluye `AlmacenStore.exfat`, `update.zip` (imagen) y `update-app.zip` (carpeta).
 
 También podés disparar un build manual desde **Actions → Run workflow** eligiendo
 cualquier rama (útil para hotfix sin tocar `main`).
@@ -278,22 +280,22 @@ En cualquier Linux con los paquetes del workflow (`clang-18`, `llvm-18`, `cmake`
 ```sh
 cd ps5-react
 python3 tools/build_ps5.py --app-dir ../app --llvm /usr/bin
-sudo ../packaging/make-exfat.sh dist/PPSA99059 ../PadrinoStore.exfat
+sudo ../packaging/make-exfat.sh dist/PPSA99059 ../AlmacenStore.exfat
 ```
 
 La imagen es un volumen exFAT con la carpeta de la app en la raíz, clusters de 64 KiB
-y label `PADRINO`.
+y label `ALMACEN`.
 
 </details>
 
 ---
 
 <p align="center">
-  <img src="app/sce_sys/icon0.png" width="72" alt="Padrino Store">
+  <img src="app/sce_sys/icon0.png" width="72" alt="Almacén">
 </p>
 
 <p align="center">
-  <sub>Padrino Store es un proyecto homebrew sin fines de lucro, sin afiliación ni respaldo
+  <sub>Almacén es un proyecto homebrew sin fines de lucro, sin afiliación ni respaldo
   de Sony Interactive Entertainment. PlayStation y PS5 son marcas de Sony Interactive
   Entertainment.</sub>
 </p>

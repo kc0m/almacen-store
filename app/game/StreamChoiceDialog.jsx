@@ -1,6 +1,6 @@
-// Where a PKG downloads, asked before it starts: in Padrino Store as before, with pause, resume and the
+// Where a PKG downloads, asked before it starts: in Almacén as before, with pause, resume and the
 // install at the end, or in the background on the PS5, where its own Downloads fetch it and the
-// console is free while it does (Padrino Store can close). Padrino Store comes first and wears the "faster"
+// console is free while it does (Almacén can close). Almacén comes first and wears the "faster"
 // badge: sixteen connections beat the console's own queue. "Remember" answers it for every PKG from
 // then on; Settings can change that answer again (pkg-mode.js).
 
@@ -22,7 +22,7 @@ import { FocusScope, Text, View } from '@ps5-react/core';
   var TEXT = { fontFamily: "Inter-Regular", color: colors.fg };
 
   // Each choice carries its own mark: the PS5 badge the game cards wear, for the console's Downloads,
-  // and Padrino Store's dial for Padrino Store. The badge is wide and low, the dial square, so the badge is a
+  // and Almacén's dial for Almacén. The badge is wide and low, the dial square, so the badge is a
   // little wider (54 units, 81 px) than the dial (44 units, 66 px) to weigh about the same in its tile.
   var MARKS = {
     console: () => /* @__PURE__ */ (0, jsx)(PlatformBadge, { platforms: ["ps5"], scale: 54 / 44 }),

@@ -3,10 +3,10 @@
 
 import { isStringList } from './read-json.js';
 
-var BACKUP_KIND = 'padrino-store/backup';
+var BACKUP_KIND = 'almacen-store/backup';
 var BACKUP_VERSION = 1;
-var BACKUP_PREFIX = 'padrino-backup';
-var BACKUP_NAME_RE = /^padrino-backup.*\.json$/i;
+var BACKUP_PREFIX = 'almacen-backup';
+var BACKUP_NAME_RE = /^almacen-backup.*\.json$/i;
 var MAX_BYTES = 1024 * 1024;
 
 function pad2(n) {
@@ -49,7 +49,7 @@ function buildBackup(data, now) {
   return {
     kind: BACKUP_KIND,
     version: BACKUP_VERSION,
-    app: 'Padrino Store',
+    app: 'Almacén',
     titleId: 'PPSA99059',
     exportedAt: isoNow(now),
     data: {
@@ -112,7 +112,7 @@ function parseBackup(text) {
     throw new Error(`not valid JSON (${error.message})`);
   }
   if (raw === null || typeof raw !== 'object' || Array.isArray(raw)) throw new Error('not a backup object');
-  if (raw.kind !== BACKUP_KIND) throw new Error('not a Padrino Store backup');
+  if (raw.kind !== BACKUP_KIND) throw new Error('not a Almacén backup');
   if (typeof raw.version !== 'number' || raw.version > BACKUP_VERSION) throw new Error(`backup version ${raw.version} is newer than this app`);
   const data = raw.data;
   if (data === null || typeof data !== 'object' || Array.isArray(data)) throw new Error('missing data section');

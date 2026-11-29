@@ -1,4 +1,4 @@
-// Padrino Store — curación editorial.
+// Almacén — curación editorial.
 // Editá estas listas y recompilá: no hace falta tocar ningún otro archivo.
 // Los IDs son del catálogo (PPSA...); un ID inexistente se ignora sin romper nada.
 

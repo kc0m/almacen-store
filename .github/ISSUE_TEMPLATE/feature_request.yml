@@ -1,5 +1,5 @@
 name: Feature request
-description: An idea to make Padrino Store better.
+description: An idea to make Almacén better.
 title: "[Feature] "
 labels: ["enhancement"]
 body:
@@ -7,7 +7,7 @@ body:
     id: problem
     attributes:
       label: What would you like to do?
-      description: The problem or the moment where Padrino Store falls short today.
+      description: The problem or the moment where Almacén falls short today.
     validations:
       required: true
 

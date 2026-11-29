@@ -2,7 +2,7 @@
 # Packages a built PS5 app folder as the exFAT image ShadowMount+ installs.
 #
 # The app's files sit at the root of the image (/eboot.bin, /sce_module/,
-# /sce_sys/, /data/...), which is how the released Padrino Store image is laid out.
+# /sce_sys/, /data/...), which is how the released Almacén image is laid out.
 # Needs root: it mounts the image to copy into it. --size-only prints the size
 # the image would get and needs neither root nor mkfs.exfat.
 #
@@ -32,7 +32,7 @@ if [ "${#args[@]}" -gt 0 ]; then set -- "${args[@]}"; else set --; fi
 
 app="${1:-}"
 out="${2:-}"
-label="${3:-PADRINO}"
+label="${3:-ALMACEN}"
 cluster="${4:-64K}"
 slack_mb="${EXFAT_SLACK_MB:-32}"
 

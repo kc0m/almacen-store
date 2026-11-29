@@ -6,8 +6,8 @@ const {createAutoStart} = await import('./auto-start.js');
 // The engine's own program as the feed pins it: the name the release asset must carry and the
 // digest the download has to match before anything runs.
 const SHA = 'a'.repeat(64);
-const ELF = '/download0/padrino-store/dumpfolder.elf';
-const FEED = 'https://api.github.com/repos/B4ckd0orl/Padrino-Store/releases/latest';
+const ELF = '/download0/almacen-store/dumpfolder.elf';
+const FEED = 'https://api.github.com/repos/kc0m/almacen-store/releases/latest';
 
 function release(overrides = {}) {
   return {
@@ -269,13 +269,13 @@ test('a console that refuses the args file still gets the program', async () => 
 test('a local override file names the feed that is read', async () => {
   const {auto, log} = world({
     probeStates: ['up'],
-    seed: {'/download0/padrino-store/update-feed': 'https://mirror.example/release.json'},
+    seed: {'/download0/almacen-store/update-feed': 'https://mirror.example/release.json'},
   });
   assert.equal(await auto.ensureEngine(), null);
   assert.equal(log.requests.length, 0, 'the engine is up: no feed is read at all');
   const {auto: second, log: secondLog} = world({
     probeStates: ['down', 'up'],
-    seed: {'/download0/padrino-store/update-feed': 'https://mirror.example/release.json'},
+    seed: {'/download0/almacen-store/update-feed': 'https://mirror.example/release.json'},
   });
   assert.equal(await second.ensureEngine(), null);
   assert.equal(secondLog.requests[0].url, 'https://mirror.example/release.json');

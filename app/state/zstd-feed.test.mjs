@@ -147,7 +147,7 @@ test('merging appends rows once, strips fragments, keeps the labels credit-free 
   assert.deepEqual(ratatan.genres, ['Action']);
   assert.equal(ratatan.added, '2026-11-14');
   assert.equal(ratatan.sizeGb, 1.77);
-  assert.equal(ratatan.art.cover, 'https://raw.githubusercontent.com/B4ckd0orl/Padrino-Store/main/covers/PPSA34884.jpg');
+  assert.equal(ratatan.art.cover, 'https://raw.githubusercontent.com/kc0m/almacen-store/main/covers/PPSA34884.jpg');
   const page = JSON.parse(updated.get('data/pages/PPSA34884.json'));
   assert.ok(page.summary.length > 80);
   assert.ok(Array.isArray(page.about) && page.shots.length === 0);
@@ -221,7 +221,7 @@ test('a page without a readable ITEMS array is not kept', async () => {
     console.log = log;
   }
   assert.match(logs[0], /not read/);
-  assert.equal(files.has('/data/padrino-store/zstd-feed.json'), false);
+  assert.equal(files.has('/data/almacen-store/zstd-feed.json'), false);
 });
 
 // The catalog's own site names a second upload of a game it already lists "<title id>-2" (a title
@@ -283,11 +283,11 @@ test('the first lists read the shipped snapshot when no feed was kept, and the n
   assert.equal(valid(snapshot), true, 'the snapshot this build ships with passes its checks');
   assert.ok(snapshot.items.length > 0, 'and holds the community catalog');
   assert.equal(feedForLaunch(), snapshot, 'nothing kept on disk: the shipped feed is used');
-  files.set('/data/padrino-store/zstd-feed.json', JSON.stringify(feed(itemsOf(PAGE))));
+  files.set('/data/almacen-store/zstd-feed.json', JSON.stringify(feed(itemsOf(PAGE))));
   assert.equal(feedForLaunch(), snapshot, 'a feed kept before the snapshot was generated loses to it');
   const newer = feed(itemsOf(PAGE));
   newer.generated = '2999-01-01T00:00:00.000Z';
-  files.set('/data/padrino-store/zstd-feed.json', JSON.stringify(newer));
+  files.set('/data/almacen-store/zstd-feed.json', JSON.stringify(newer));
   const chosen = feedForLaunch();
   assert.notEqual(chosen, snapshot, 'a feed kept after it wins');
   assert.equal(chosen.items.length, 5);

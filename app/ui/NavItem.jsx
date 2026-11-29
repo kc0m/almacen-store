@@ -1,4 +1,4 @@
-// Padrino Store — rail item: icon-only, gold flyout label on focus, rectangular ring.
+// Almacén — rail item: icon-only, gold flyout label on focus, rectangular ring.
 
 import '../assets/Inter-Regular.ttf';
 import { jsx, jsxs } from 'react/jsx-runtime';

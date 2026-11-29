@@ -220,7 +220,7 @@ import { FileSystem, Image } from '@ps5-react/core';
     return first.length >= count ? first.slice(0, count) : [...first, ...list.filter((game) => !fromArchive(game))].slice(0, count);
   }
   var HOST_NAMES = {
-    "padrino cdn": "Padrino CDN",
+    "almacen cdn": "Almacén CDN",
     vikingfile: "VikingFile",
     "archive.org": "Archive.org",
     "1fichier": "1fichier",
@@ -249,7 +249,7 @@ import { FileSystem, Image } from '@ps5-react/core';
     const words = value.toLowerCase().split(/[^a-z0-9]+/).filter(Boolean);
     return words.map((word, i) => i ? word[0].toUpperCase() + word.slice(1) : word).join("");
   }
-  var CDN_HOST = "padrino cdn";
+  var CDN_HOST = "almacen cdn";
   var hosts = [...hostCounts].filter(([host2, count]) => (count >= MIN_HOST_GAMES || host2 === CDN_HOST) && !pausedFilter(host2)).sort((a, b) => (b[0] === CDN_HOST) - (a[0] === CDN_HOST) || b[1] - a[1]).map(([host2]) => ({ value: host2, name: HOST_NAMES[host2] ?? host2 }));
   var onCdn = (game) => Boolean(game.providers?.includes(CDN_HOST));
   var SIZES = [

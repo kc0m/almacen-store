@@ -4,10 +4,10 @@
 // port 8095 to answer. Every failure is a code the screens translate through forge.error.<code>;
 // nothing here ever touches a game folder, and nothing runs that the feed did not pin.
 
-  const FEED = "https://api.github.com/repos/B4ckd0orl/Padrino-Store/releases/latest";
+  const FEED = "https://api.github.com/repos/kc0m/almacen-store/releases/latest";
   // The same JSON from the release, served from raw.githubusercontent: when api.github.com does
   // not answer from the console (DNS, rate limit, outage), the check still has somewhere to look.
-  const FEED_MIRROR = "https://raw.githubusercontent.com/B4ckd0orl/Padrino-Store/main/update-feed.json";
+  const FEED_MIRROR = "https://raw.githubusercontent.com/kc0m/almacen-store/main/update-feed.json";
   const PROGRAM = "dumpfolder.elf";
   const ARGS = "/data/dumpforge/args";
   // After the program is handed over, the engine binds its port as it starts: 0.5/1/2/4 s keeps
@@ -24,7 +24,7 @@
     title = "PPSA99059",
     wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms))
   }) {
-    const directory = `${fs.dataDir}/padrino-store`;
+    const directory = `${fs.dataDir}/almacen-store`;
     const program = `${directory}/${PROGRAM}`;
     const sidecar = `${program}.json`;
     let flight = null;
@@ -32,7 +32,7 @@
     // The feed list the app's own update reads: a local file naming a URL when the console has
     // one, then the release feed, then its mirror.
     function feeds() {
-      const overrides = [`${directory}/update-feed`, `/data/ps5-react/${title}/padrino-store/update-feed`];
+      const overrides = [`${directory}/update-feed`, `/data/ps5-react/${title}/almacen-store/update-feed`];
       const found = overrides.find((path) => {
         try {
           return fs.exists(path);
@@ -56,7 +56,7 @@
       for (const url of feeds()) {
         try {
           const response = await http.request(url, {
-            headers: { Accept: "application/vnd.github+json", "User-Agent": "PadrinoStore" },
+            headers: { Accept: "application/vnd.github+json", "User-Agent": "AlmacenStore" },
             maxBytes: 1024 ** 2
           });
           if (!response.ok) continue;

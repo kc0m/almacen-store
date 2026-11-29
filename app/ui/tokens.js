@@ -1,4 +1,4 @@
-// Padrino Store — shared layout tokens for the console-style redesign.
+// Almacén — shared layout tokens for the console-style redesign.
 // Neutral hairlines (no gold), rectangular cards (no pills), flat rows.
 
   var GUTTER = 56;

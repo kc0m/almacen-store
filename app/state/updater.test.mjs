@@ -3,11 +3,11 @@ import test from 'node:test';
 
 const {createUpdater} = await import('./updater.js');
 
-const IMAGE = '/data/PadrinoStore.exfat';
+const IMAGE = '/data/AlmacenStore.exfat';
 const WORK = '/data/work';
 const MARKER = '/data/pending-image.json';
 const EXTRACTED = `${WORK}/1.47`;
-const PUBLISHED = 665845760; // the size the release publishes for PadrinoStore.exfat
+const PUBLISHED = 665845760; // the size the release publishes for AlmacenStore.exfat
 
 // In-memory stand-in for the host filesystem: just the calls createUpdater makes, plus a list
 // of every rename so a test can prove which moves happened (and which never did).
@@ -65,13 +65,13 @@ function releaseWith({withImageAsset = true} = {}) {
     {name: 'update.zip', size: 42709423, digest: `sha256:${'a'.repeat(64)}`, browser_download_url: 'https://example/update.zip'},
   ];
   if (withImageAsset)
-    assets.push({name: 'PadrinoStore.exfat', size: PUBLISHED, digest: `sha256:${'b'.repeat(64)}`, browser_download_url: 'https://example/PadrinoStore.exfat'});
+    assets.push({name: 'AlmacenStore.exfat', size: PUBLISHED, digest: `sha256:${'b'.repeat(64)}`, browser_download_url: 'https://example/AlmacenStore.exfat'});
   return {tag_name: 'v1.47', body: '- UPDATE DE EMERGENCIA', assets};
 }
 
 function harness({release = releaseWith(), extractedSize} = {}) {
   const fs = fakeFs();
-  const published = release.assets.find((item) => item.name === 'PadrinoStore.exfat')?.size ?? 700000256;
+  const published = release.assets.find((item) => item.name === 'AlmacenStore.exfat')?.size ?? 700000256;
   const downloads = {
     queued: [],
     enqueue(options) {
@@ -81,7 +81,7 @@ function harness({release = releaseWith(), extractedSize} = {}) {
   };
   const archives = {
     extract({destination}) {
-      fs.files.set(`${destination}/PadrinoStore.exfat`, {size: extractedSize ?? published, modified: 3333});
+      fs.files.set(`${destination}/AlmacenStore.exfat`, {size: extractedSize ?? published, modified: 3333});
       return {done: Promise.resolve()};
     },
   };
@@ -125,7 +125,7 @@ test('a whole image replaces the installed one and the update reports no relaunc
   const update = await updater.check();
   const result = await updater.install(update);
   assert.deepEqual(result, {relaunch: false});
-  assert.deepEqual(fs.renames, [[`${EXTRACTED}/PadrinoStore.exfat`, IMAGE]]);
+  assert.deepEqual(fs.renames, [[`${EXTRACTED}/AlmacenStore.exfat`, IMAGE]]);
   assert.equal(fs.files.get(IMAGE).size, PUBLISHED);
   assert.ok(fs.files.has(MARKER), 'the marker records what was installed');
   const marker = JSON.parse(fs.files.get(MARKER).text);

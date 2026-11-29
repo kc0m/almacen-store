@@ -46,7 +46,7 @@ facet === "platform" ? /* @__PURE__ */ (0, jsx)(PlatformBadge, { platforms: [val
     ] });
   }
   function Pill({ label, count, active: active2, onPress, focusKey, autoFocus, value }) {
-    const cdn = value === "padrino cdn" && !active2;
+    const cdn = value === "almacen cdn" && !active2;
     return /* @__PURE__ */ (0, jsxs)(View, { focusKey, autoFocus, focusable: reachable2({ count, active: active2 }), onPress, style: (_state2) => active2 ? { height: 60, flexDirection: "row", alignItems: "center", gap: 12, borderRadius: 14999, backgroundColor: "#fab283", paddingHorizontal: 24 } : cdn ? { position: "relative", height: 60, flexDirection: "row", alignItems: "center", gap: 12, borderRadius: 14999, backgroundColor: "#141414", paddingHorizontal: 24 } : [{ height: 60, flexDirection: "row", alignItems: "center", gap: 12, borderRadius: 14999, backgroundColor: "#141414", paddingHorizontal: 24 }, _state2.focused ? { backgroundColor: "#282828" } : null], children: [
       cdn ? /* @__PURE__ */ (0, jsx)(CdnAura, { radius: 20, width: 170 }) : null,
       cdn ? /* @__PURE__ */ (0, jsx)(CdnSpark, { size: 14 }) : null,
