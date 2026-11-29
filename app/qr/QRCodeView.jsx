@@ -19,7 +19,7 @@ function QRCodeView({ value, size = 420 }) {
       }
       return jsx(View, { style: { height: cell, position: "relative" }, children: runs }, row);
     });
-    return jsx(View, { style: { width: size, height: size, borderRadius: 12, backgroundColor: "#ffffff", alignItems: "center", justifyContent: "center" }, children: jsx(View, { style: { width: count * cell, height: count * cell }, children: rows }) });
+    return jsxs(View, { style: { width: size, height: size, borderRadius: 12, backgroundColor: "#ffffff", alignItems: "center", justifyContent: "center" }, children: jsxs(View, { style: { width: count * cell, height: count * cell }, children: rows }) });
   } catch (error) {
     return jsx(Text, { children: error.message });
   }

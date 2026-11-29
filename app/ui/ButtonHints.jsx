@@ -1,5 +1,6 @@
 // ../pub-game-store/native/ui/ButtonHints.jsx
 // reconstructed from the esbuild bundle in eboot.bin
+// MODIFIED: options face — the QR key's hint names the Options button, which no glyph knew.
 
 import '../assets/Inter-Regular.ttf';
 import { jsx, jsxs } from 'react/jsx-runtime';
@@ -12,7 +13,9 @@ import { px } from './scale.js';
     cross: ["M7 7 17 17", "M17 7 7 17"],
     circle: ["M18 12a6 6 0 1 1-12 0a6 6 0 1 1 12 0"],
     triangle: ["M12 6 18.5 17H5.5Z"],
-    square: ["M6.5 6.5h11v11h-11Z"]
+    square: ["M6.5 6.5h11v11h-11Z"],
+    // The controller's own cap for it: three bars, drawn like the other faces.
+    options: ["M6 8h12", "M6 12h12", "M6 16h12"]
   };
   var CAPS = { l1: ["L1"], r1: ["R1"], l2: ["L2"], r2: ["R2"], l1r1: ["L1", "R1"], l2r2: ["L2", "R2"] };
   function Face({ name, size }) {

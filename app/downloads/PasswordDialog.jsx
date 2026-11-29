@@ -87,7 +87,7 @@ import { FocusScope, Text, View, motion, useIsFocused } from '@ps5-react/core';
     const before = field.text.slice(start, field.cur);
     const after = field.text.slice(field.cur, start + SHOWN);
     const text = { fontFamily: "Inter-Regular", fontSize: 36, lineHeight: 48, color: "#eeeeee" };
-    return jsx(FocusScope, { trap: true, autoFocus: true, onBack: () => {
+    return jsxs(FocusScope, { trap: true, autoFocus: true, onBack: () => {
       onClose();
       return true;
     }, onAction, children: [jsx(View, { style: { position: "absolute", top: 0, right: 0, bottom: 0, left: 0, zIndex: 50, alignItems: "center", justifyContent: "center", backgroundColor: "#0a0a0af2" }, children: jsxs(motion.View, { initial: { opacity: 0, y: 28 }, animate: { opacity: 1, y: 0 }, transition: dialogEnter, style: { alignItems: "center", gap: 18 }, children: [
